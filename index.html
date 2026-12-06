@@ -1050,15 +1050,27 @@
       }, { threshold: 0.05 }).observe(document.getElementById('hero-section'));
     }
 
-    /* ===== 4. ZLATNO PUNJENJE I OTVARANJE ===== */
+    /* ===== 4. ZLATNO PUNJENJE (NA DODIR) I OTVARANJE ===== */
     let hasOpened = false;
     let openTimers = [];
     const later = (fn, ms) => openTimers.push(setTimeout(fn, ms));
+    const FILL_TIME = 2600; // koliko dugo se zlato puni pre otvaranja (ms)
+
+    function resetIntroFill() {
+      const intro = document.getElementById('intro');
+      intro.classList.add('no-trans');
+      intro.classList.remove('filling');
+      document.querySelectorAll('#intro .seam, #intro .seam-glow').forEach(p => {
+        p.style.strokeDashoffset = p.style.strokeDasharray;
+      });
+      void intro.offsetWidth;
+      intro.classList.remove('no-trans');
+    }
 
     function startIntroFill() {
       const intro = document.getElementById('intro');
       if (intro.classList.contains('filling')) return;
-      void intro.offsetWidth; // pretraživač "vidi" početno stanje
+      void intro.offsetWidth;
       intro.classList.add('filling');
       document.querySelectorAll('#intro .seam, #intro .seam-glow').forEach(p => { p.style.strokeDashoffset = '0'; });
     }
@@ -1067,18 +1079,24 @@
       if (hasOpened) return;
       hasOpened = true;
       startMusic(); // mora biti unutar dodira
-      startIntroFill();
 
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
       const fx = document.getElementById('fx-canvas');
+      const cta = intro.querySelector('.intro-cta');
 
-      intro.classList.add('opening');
-      later(() => intro.classList.add('parting'), 450);
-      later(() => { fx.classList.remove('low'); startFx(); }, 800);
-      later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, 1700);
-      later(() => intro.classList.add('is-gone'), 1900);
-      later(() => fx.classList.add('low'), 3400);
+      // Natpis nestaje, zlato počinje da se puni
+      cta.style.animation = 'none';
+      cta.style.opacity = '0';
+      startIntroFill();
+
+      // Kad se zlato napuni — pečat nestaje i krila se otvaraju
+      later(() => intro.classList.add('opening'), FILL_TIME);
+      later(() => intro.classList.add('parting'), FILL_TIME + 450);
+      later(() => { fx.classList.remove('low'); startFx(); }, FILL_TIME + 800);
+      later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, FILL_TIME + 1700);
+      later(() => intro.classList.add('is-gone'), FILL_TIME + 1900);
+      later(() => fx.classList.add('low'), FILL_TIME + 3400);
     }
 
     function replayIntro() {
@@ -1088,12 +1106,16 @@
       window.scrollTo({ top: 0 });
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
+      const cta = intro.querySelector('.intro-cta');
       intro.classList.add('no-trans');
       intro.classList.remove('opening', 'parting');
       hero.classList.remove('hero-active');
       document.getElementById('fx-canvas').classList.add('low');
       void intro.offsetWidth;
       intro.classList.remove('no-trans');
+      resetIntroFill();
+      cta.style.animation = '';
+      cta.style.opacity = '';
       intro.classList.remove('is-gone');
       document.body.classList.add('locked');
     }
@@ -1283,7 +1305,7 @@
     buildSparks();
     setupFx();
     initShine();
-    setTimeout(startIntroFill, 300); // zlatno punjenje kreće samo od sebe
+   
 
     window.addEventListener('load', () => {
       tickCountdown();
