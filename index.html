@@ -347,6 +347,32 @@
       .hero-active .hero-kb, .seal-wrap, .seal-pulse, .spark, .intro-cta,
       .gold-text.shine-on, .wine-text.shine-on { animation: none !important; }
     }
+        /* ===== VIDLJIVOST: tamnije zlato + čitljiv datum ===== */
+
+    /* Zlatni naslovi i brojevi (Dragi naši, Odbrojavanje, Program dana, brojevi...) */
+    .gold-text {
+      background-image: linear-gradient(115deg, #5E3F0C 0%, #93691F 28%, #C29A48 50%, #93691F 72%, #5E3F0C 100%);
+    }
+    /* Mala zlatna slova (DO NAŠEG DANA, SATNICA I LOKACIJE, MART 2027...) */
+    .gold-text-soft {
+      background-image: linear-gradient(115deg, #6A4810 0%, #9C7428 50%, #6A4810 100%);
+    }
+    /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
+    .text-taupeSoft { color: #6B5A48 !important; }
+
+    /* Datum u hero delu: tamno bordo sa belim sjajem da se izdvoji od slike */
+    .hero-stagger-4 > div:last-child {
+      padding: 6px 16px;
+      background: radial-gradient(closest-side, rgba(255,255,255,.85), rgba(255,255,255,.5) 60%, rgba(255,255,255,0));
+    }
+    .hero-stagger-4 .font-serif {
+      color: #4A0F1C !important;
+      font-weight: 700;
+      text-shadow: 0 0 4px #FFFFFF, 0 0 10px rgba(255,255,255,.95), 0 0 18px rgba(255,255,255,.85);
+    }
+    .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #7A5616) !important; height: 1.5px; }
+    .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #7A5616) !important; height: 1.5px; }
+    .hero-stagger-4 svg path { stroke: #7A5616; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
