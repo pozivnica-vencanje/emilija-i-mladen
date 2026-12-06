@@ -59,7 +59,6 @@
       background: linear-gradient(115deg, #845D18 0%, #C9A456 28%, #F4E0A6 50%, #C9A456 72%, #845D18 100%);
       background-size: 220% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      animation: shimmer 7s ease-in-out infinite;
     }
     .gold-text-soft {
       background: linear-gradient(115deg, #8F671E 0%, #C9A456 50%, #8F671E 100%);
@@ -69,20 +68,18 @@
       background: linear-gradient(115deg, #3E0B16 0%, #6E1A2A 30%, #A8475C 50%, #6E1A2A 70%, #3E0B16 100%);
       background-size: 220% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      animation: shimmer 8s ease-in-out infinite;
     }
+    /* Presijavanje samo dok je tekst na ekranu (ne u hero delu) */
+    .gold-text.shine-on { animation: shimmer 7s ease-in-out infinite; }
+    .wine-text.shine-on { animation: shimmer 8s ease-in-out infinite; }
+    .hero-names .wine-text.shine-on { animation: none; }
     @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
 
-    /* Tokom skrolovanja pauziramo presijavanje — skrol ostaje gladak */
-    body.scrolling .gold-text, body.scrolling .wine-text { animation-play-state: paused; }
-
-    /* Prostor oko ukrasnih slova da se ništa ne odseče */
     .font-script.gold-text, .font-script.wine-text {
       padding: .25em .3em .15em;
       margin: -.25em -.3em -.15em;
     }
 
-    /* Bez backdrop-filter (glavni uzrok kočenja pri skrolu na telefonu) */
     .glass-gold {
       background: linear-gradient(155deg, rgba(255,255,255,0.95), rgba(250,247,242,0.86));
       border: 1px solid rgba(201,164,86,0.38);
@@ -111,14 +108,13 @@
       opacity: 0.01; pointer-events: none; z-index: -1; overflow: hidden;
     }
 
-    /* ============ 1. UVOD — BELO-ZLATNA KOVERTA SA VOŠTANIM PEČATOM ============ */
+    /* ============ 1. UVOD — KOVERTA SA VOŠTANIM PEČATOM ============ */
     #intro {
       position: fixed; inset: 0; z-index: 80; cursor: pointer; overflow: hidden;
-      background: linear-gradient(180deg, #FFFFFF 0%, #FBF7F0 50%, #F3EADA 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF5EC 50%, #F2E8D6 100%);
       transition: opacity 1.2s ease, visibility 1.2s ease;
     }
     #intro.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
-    .defs-svg { position: absolute; width: 0; height: 0; overflow: hidden; }
 
     .env-stage {
       position: absolute; top: 0; bottom: 0; left: 0; right: 0;
@@ -133,41 +129,37 @@
     #intro.parting #flap-left { transform: translate3d(-104%,0,0); }
     #intro.parting #flap-right { transform: translate3d(104%,0,0); }
 
-    /* Zlatno punjenje duž spoja */
-    .seam { transition: stroke-dashoffset 3.4s cubic-bezier(.45,.05,.3,1); }
-    .seam-glow { opacity: 0; transition: stroke-dashoffset 3.4s cubic-bezier(.45,.05,.3,1), opacity 1.4s ease .6s; }
-    #intro.filling .seam, #intro.filling .seam-glow { stroke-dashoffset: 0; }
-    #intro.filling .seam-glow { opacity: 1; }
-
-    use.sprig { fill: #E6DAC1; stroke: #E6DAC1; transition: fill 1.6s ease 1.8s, stroke 1.6s ease 1.8s; }
-    #intro.filling use.sprig { fill: #D3AA52; stroke: #C9A04A; }
+    /* Zlatno punjenje */
+    .seam, .seam-glow { transition: stroke-dashoffset 3.2s cubic-bezier(.45,.05,.3,1); }
+    .gold-bit { opacity: 0; transition: opacity 1.5s ease; }
+    #intro.filling .gold-bit { opacity: 1; }
 
     .seam-light {
-      position: absolute; left: 50%; top: 50%; width: 46%; height: 78%;
-      transform: translate(-50%, -50%) scaleX(.4); opacity: 0; pointer-events: none;
-      background: radial-gradient(closest-side, rgba(255,242,205,.95) 0%, rgba(240,205,130,.45) 45%, rgba(240,205,130,0) 100%);
-      transition: opacity 3.4s ease, transform 3.4s cubic-bezier(.22,1,.36,1);
+      position: absolute; left: 50%; top: 50%; width: 50%; height: 80%;
+      transform: translate(-50%, -50%) scale(.3, .4); opacity: 0; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255,244,210,1) 0%, rgba(245,210,130,.65) 40%, rgba(240,200,120,0) 100%);
+      transition: opacity 3.2s ease, transform 3.2s cubic-bezier(.22,1,.36,1);
       will-change: transform, opacity;
     }
-    #intro.filling .seam-light { opacity: 1; transform: translate(-50%, -50%) scaleX(1); }
+    #intro.filling .seam-light { opacity: 1; transform: translate(-50%, -50%) scale(1, 1); }
     #intro.parting .seam-light { transform: translate(-50%, -50%) scale(2.2, 1.3); transition: transform 1.8s cubic-bezier(.2,1,.3,1); }
 
     .env-glow {
-      position: absolute; left: 50%; top: 50%; width: 72%; height: 46%;
-      transform: translate(-50%, -50%) scale(.4); opacity: 0; pointer-events: none;
-      background: radial-gradient(closest-side, rgba(255,246,220,.9) 0%, rgba(246,215,140,.45) 35%, rgba(232,190,100,0) 100%);
-      transition: opacity 3.4s ease, transform 3.4s cubic-bezier(.22,1,.36,1);
+      position: absolute; left: 50%; top: 50%; width: 58%; height: 72%;
+      transform: translate(-50%, -50%) scale(.25); opacity: 0; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255,240,200,.95) 0%, rgba(244,205,120,.5) 30%, rgba(236,190,100,.12) 65%, rgba(232,190,100,0) 100%);
+      transition: opacity 3.2s ease, transform 3.2s cubic-bezier(.22,1,.36,1);
       will-change: transform, opacity;
     }
-    #intro.filling .env-glow { opacity: .6; transform: translate(-50%, -50%) scale(1); }
+    #intro.filling .env-glow { opacity: .85; transform: translate(-50%, -50%) scale(1); }
     #intro.opening .env-glow { opacity: 1; transform: translate(-50%, -50%) scale(2.6); transition: transform 2.2s cubic-bezier(.2,1,.3,1), opacity .6s ease; }
 
-    .sparks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.5s ease 1.4s; }
+    .sparks { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.5s ease .8s; }
     #intro.filling .sparks { opacity: 1; }
     #intro.opening .sparks { opacity: 0; transition: opacity .5s ease; }
     .spark {
       position: absolute; width: 3px; height: 3px; margin: -1.5px; border-radius: 50%;
-      background: #FFF6D6; box-shadow: 0 0 6px 2px rgba(238,196,104,.75); opacity: 0;
+      background: #FFF6D6; box-shadow: 0 0 7px 3px rgba(238,196,104,.8); opacity: 0;
     }
     #intro.filling .spark { animation-name: twinkle; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
     @keyframes twinkle { 0%,100% { opacity: 0; transform: scale(.4); } 50% { opacity: 1; transform: scale(1.2); } }
@@ -176,31 +168,30 @@
       position: absolute; left: 50%; top: 50%; width: 128px; height: 128px; margin: -64px 0 0 -64px; z-index: 5;
       will-change: transform, opacity;
       transition: transform .9s cubic-bezier(.22,1,.36,1), opacity .6s ease .15s;
+      animation: sealBreath 2.6s ease-in-out infinite;
     }
     .seal-wrap svg { width: 100%; height: 100%; display: block; overflow: visible; }
-    #intro.ready .seal-wrap { animation: sealBreath 2.6s ease-in-out infinite; }
     @keyframes sealBreath { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
     #intro.opening .seal-wrap { animation: none; transform: scale(1.3); opacity: 0; }
-    .seal-progress { transition: stroke-dashoffset 3.4s cubic-bezier(.45,.05,.3,1); }
-    #intro.filling .seal-progress { stroke-dashoffset: 0; }
     .seal-pulse {
-      position: absolute; inset: 2px; border-radius: 50%;
-      border: 1px solid rgba(201,164,86,.75); opacity: 0; pointer-events: none;
+      position: absolute; inset: 12px; border-radius: 50%;
+      border: 1px solid rgba(201,164,86,.8); opacity: 0; pointer-events: none;
+      animation: ringPulse 2.6s ease-out 1s infinite;
     }
-    #intro.ready .seal-pulse { animation: ringPulse 2.6s ease-out infinite; }
     #intro.opening .seal-pulse { animation: none; opacity: 0; }
-    @keyframes ringPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.45); opacity: 0; } }
+    @keyframes ringPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
 
+    /* Bordo tekst kao pečat */
     .intro-cta {
-      position: absolute; left: 0; right: 0; top: calc(50% + 84px); margin: 0; z-index: 6;
-      text-align: center; color: #8F671E;
-      font: 500 10.5px 'Montserrat', sans-serif; letter-spacing: .34em;
-      text-shadow: 0 1px 6px rgba(255,255,255,.95);
-      animation: hintPulse 2s ease-in-out infinite;
+      position: absolute; left: 0; right: 0; top: calc(50% + 78px); margin: 0; z-index: 6;
+      text-align: center; color: #6E1A2A;
+      font: 600 11px 'Montserrat', sans-serif; letter-spacing: .34em;
+      text-shadow: 0 1px 8px rgba(255,255,255,1), 0 0 2px rgba(255,255,255,.9);
+      animation: hintPulse 2.2s ease-in-out infinite;
       transition: opacity .5s ease;
     }
     #intro.opening .intro-cta { opacity: 0; animation: none; }
-    @keyframes hintPulse { 0%,100% { opacity: .5; } 50% { opacity: 1; } }
+    @keyframes hintPulse { 0%,100% { opacity: .65; } 50% { opacity: 1; } }
 
     .intro-bloom {
       position: absolute; left: 50%; top: 50%; width: 240px; height: 240px; margin: -120px 0 0 -120px; z-index: 7;
@@ -223,13 +214,14 @@
       position: relative; width: 100%; min-height: 100svh; overflow: hidden;
       background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 38%, #EEDFC8 100%);
     }
-    .hero-img-area {
-      position: absolute; left: 0; right: 0; top: 9%; bottom: 0; overflow: hidden;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
-      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+    .hero-img-area { position: absolute; left: 0; right: 0; top: 9%; bottom: 0; overflow: hidden; }
+    .hero-fade-top {
+      position: absolute; left: 0; right: 0; top: 0; height: 13%; z-index: 2; pointer-events: none;
+      background: linear-gradient(to bottom, #FBF7F0 0%, rgba(251,247,240,0) 100%);
     }
-    .hero-plx, .hero-kb { position: absolute; inset: 0; will-change: transform; transform: translate3d(0,0,0); }
-    /* Bez blur filtera — slika se pojavljuje bledenjem (mnogo lakše za telefon) */
+    .hero-plx, .hero-kb { position: absolute; inset: 0; }
+    .hero-kb { will-change: transform; }
+
     .hero-photo {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: 50% 32%;
@@ -246,8 +238,7 @@
       background: radial-gradient(circle, rgba(255,236,190,.38) 0%, rgba(255,222,160,.12) 30%, rgba(255,222,160,0) 55%);
       opacity: 0; transition: opacity 2s ease 1.2s;
     }
-    .hero-active .hero-sun { opacity: 1; animation: sunBreath 6s ease-in-out 3s infinite; }
-    @keyframes sunBreath { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+    .hero-active .hero-sun { opacity: 1; }
 
     .hero-sheen {
       position: absolute; inset: 0; pointer-events: none;
@@ -270,7 +261,6 @@
     }
     .hero-name { font-size: min(14vw, 66px); line-height: 1.1; }
     .hero-amp { font-size: min(7.5vw, 36px); line-height: 1; }
-    #hero-text { will-change: transform; }
 
     .hero-stagger {
       opacity: 0; transform: translateY(16px);
@@ -313,7 +303,6 @@
     @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(540deg); opacity: 0; } }
     .gold-confetti-piece { position: fixed; top: -12px; z-index: 95; pointer-events: none; border-radius: 2px; animation: confettiFall linear forwards; }
 
-    /* Pojavljivanje bez blur-a — samo bledenje i pomeranje */
     .reveal {
       opacity: 0; transform: translate3d(0, 28px, 0) scale(.985);
       transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1);
@@ -355,7 +344,8 @@
     @keyframes soundWave { 0%,100% { height: 4px; } 50% { height: 15px; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-active .hero-kb, .hero-active .hero-sun, .seal-wrap, .seal-pulse, .spark, .intro-cta { animation: none !important; }
+      .hero-active .hero-kb, .seal-wrap, .seal-pulse, .spark, .intro-cta,
+      .gold-text.shine-on, .wine-text.shine-on { animation: none !important; }
     }
   </style>
 </head>
@@ -368,110 +358,20 @@
 
   <!-- ================= 1. UVOD: KOVERTA SA VOŠTANIM PEČATOM ================= -->
   <div id="intro" role="button" tabindex="0" aria-label="Dodirnite da otvorite pozivnicu" onclick="openInvitation()" onkeydown="if(event.key==='Enter'||event.key===' ')openInvitation()">
-
-    <svg class="defs-svg" width="0" height="0" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="envBg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#FFFFFF" />
-          <stop offset=".5" stop-color="#FBF7F0" />
-          <stop offset="1" stop-color="#F3EADA" />
-        </linearGradient>
-        <linearGradient id="flapGrad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#F8F2E7" />
-          <stop offset=".6" stop-color="#FFFEFB" />
-          <stop offset="1" stop-color="#FFFFFF" />
-        </linearGradient>
-        <radialGradient id="waxGrad" cx=".38" cy=".32" r=".78">
-          <stop offset="0" stop-color="#B43C52" />
-          <stop offset=".45" stop-color="#7E1F31" />
-          <stop offset="1" stop-color="#4B0E1B" />
-        </radialGradient>
-        <radialGradient id="waxInner" cx=".42" cy=".38" r=".7">
-          <stop offset="0" stop-color="#93293C" />
-          <stop offset="1" stop-color="#5E1323" />
-        </radialGradient>
-        <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#F8E6AE" />
-          <stop offset=".5" stop-color="#D6B264" />
-          <stop offset="1" stop-color="#A97F2F" />
-        </linearGradient>
-        <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#8F671E" />
-          <stop offset=".5" stop-color="#EBCB80" />
-          <stop offset="1" stop-color="#8F671E" />
-        </linearGradient>
-
-        <g id="embPetals">
-          <path d="M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z" />
-          <path d="M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z" transform="rotate(72)" />
-          <path d="M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z" transform="rotate(144)" />
-          <path d="M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z" transform="rotate(216)" />
-          <path d="M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z" transform="rotate(288)" />
-        </g>
-        <g id="embFlower" fill="none" stroke-linejoin="round">
-          <use href="#embPetals" stroke="#FFFFFF" stroke-width="1.6" transform="translate(-.7 -.7)" />
-          <use href="#embPetals" stroke="#DCCDAE" stroke-width="1" />
-          <circle r="3.2" stroke="#D6C59F" stroke-width="1" />
-          <circle r="1" fill="#D6C59F" />
-        </g>
-        <g id="embLeaf" fill="none">
-          <path d="M0 0 C4 -5,11 -5,16 0 C11 5,4 5,0 0Z" stroke="#FFFFFF" stroke-width="1.5" transform="translate(-.6 -.6)" />
-          <path d="M0 0 C4 -5,11 -5,16 0 C11 5,4 5,0 0Z" stroke="#DCCDAE" stroke-width="1" />
-          <path d="M1 0 H14" stroke="#DCCDAE" stroke-width=".6" />
-        </g>
-        <g id="sprig">
-          <path d="M0 0 C7 -4, 15 -7, 26 -8" fill="none" stroke-width="1" />
-          <ellipse cx="7" cy="-6" rx="4.2" ry="1.7" transform="rotate(-55 7 -6)" stroke="none" />
-          <ellipse cx="9" cy="1" rx="4.2" ry="1.7" transform="rotate(25 9 1)" stroke="none" />
-          <ellipse cx="16" cy="-10" rx="4" ry="1.6" transform="rotate(-50 16 -10)" stroke="none" />
-          <ellipse cx="18" cy="-3" rx="4" ry="1.6" transform="rotate(20 18 -3)" stroke="none" />
-          <circle cx="27" cy="-8" r="1.8" stroke="none" />
-        </g>
-      </defs>
-    </svg>
-
     <div class="env-stage">
-      <!-- Pozadina koverte -->
-      <svg class="env-layer" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="360" height="780" fill="url(#envBg)" />
-        <use href="#embFlower" transform="translate(180 118) scale(1.25)" />
-        <use href="#embLeaf" transform="translate(158 132) rotate(160)" />
-        <use href="#embLeaf" transform="translate(202 132) rotate(20)" />
-        <use href="#embFlower" transform="translate(180 662) scale(1.25)" />
-        <use href="#embLeaf" transform="translate(158 648) rotate(200)" />
-        <use href="#embLeaf" transform="translate(202 648) rotate(-20)" />
-      </svg>
-
+      <svg id="env-bg" class="env-layer" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <div class="seam-light" aria-hidden="true"></div>
-
-      <!-- Krila (sadržaj se generiše u JS) -->
       <svg id="flap-left" class="env-layer env-flap" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
       <svg id="flap-right" class="env-layer env-flap" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-
       <div class="env-glow" aria-hidden="true"></div>
       <div id="sparks" class="sparks" aria-hidden="true"></div>
-
-      <!-- Voštani pečat -->
       <div class="seal-wrap" aria-hidden="true">
         <div class="seal-pulse"></div>
-        <svg viewBox="-64 -64 128 128">
-          <circle r="58" fill="none" stroke="#C9A456" stroke-opacity=".22" stroke-width="1.4" />
-          <circle class="seal-progress" r="58" fill="none" stroke="url(#goldStroke)" stroke-width="1.8" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="364.5" stroke-dashoffset="364.5" />
-          <path id="seal-shadow" transform="translate(1.5 3)" fill="#3E0B16" fill-opacity=".22" />
-          <path id="seal-blob" fill="url(#waxGrad)" />
-          <circle r="34.5" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1" />
-          <circle r="33" fill="none" stroke="#3E0B16" stroke-opacity=".42" stroke-width="2.2" />
-          <circle r="31" fill="url(#waxInner)" />
-          <g id="seal-laurel" fill="url(#goldFill)"></g>
-          <text y="5.5" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="15" letter-spacing=".5" fill="url(#goldFill)">E&amp;M</text>
-          <ellipse cx="-16" cy="-24" rx="12" ry="5" transform="rotate(-30 -16 -24)" fill="#FFFFFF" fill-opacity=".14" />
-        </svg>
+        <svg id="seal-svg" viewBox="-64 -64 128 128"></svg>
       </div>
-
-      <p id="intro-cta" class="intro-cta">PRIPREMAMO POZIVNICU</p>
+      <p class="intro-cta">DODIRNITE DA OTVORITE</p>
       <div class="intro-bloom" aria-hidden="true"></div>
     </div>
-
     <div class="intro-flash" aria-hidden="true"></div>
   </div>
 
@@ -509,6 +409,7 @@
         </div>
         <div class="hero-sun" aria-hidden="true"></div>
         <div class="hero-sheen" aria-hidden="true"></div>
+        <div class="hero-fade-top" aria-hidden="true"></div>
       </div>
       <div class="hero-mist" aria-hidden="true"></div>
 
@@ -635,7 +536,7 @@
             <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
             </svg>
-            <span>Dodaj u kalendar (.ics)</span>
+            <span>Dodaj u kalendar</span>
           </button>
         </div>
       </div>
@@ -868,28 +769,41 @@
       }
     });
 
-    /* ===== 2. KOVERTA: krila, zlatni spoj, pečat ===== */
-    const FLAP_INNER = `
-      <path class="f-shadow" transform="translate(3 2)" fill="#7A5A20" fill-opacity=".09" />
-      <path class="f-fill" fill="url(#flapGrad)" />
-      <path d="M10 40 C34 120, 8 200, 40 270 S 30 420, 58 500 S 20 640, 26 770" fill="none" stroke="#E2D5BA" stroke-width="1" />
-      <use href="#embLeaf" transform="translate(20 112) rotate(-35)" />
-      <use href="#embLeaf" transform="translate(30 232) rotate(25)" />
-      <use href="#embLeaf" transform="translate(38 404) rotate(-30)" />
-      <use href="#embLeaf" transform="translate(38 560) rotate(30)" />
-      <use href="#embLeaf" transform="translate(24 700) rotate(-25)" />
-      <use href="#embFlower" transform="translate(50 180)" />
-      <use href="#embFlower" transform="translate(86 488) scale(.7)" />
-      <use href="#embFlower" transform="translate(42 612) scale(1.05)" />
-      <use href="#sprig" class="sprig" transform="translate(114 336) rotate(-30)" />
-      <use href="#sprig" class="sprig" transform="translate(114 444) scale(1 -1) rotate(-30)" />
-      <path class="f-dots" fill="none" stroke="#D3BD8C" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="0.1 4.6" />
-      <path class="f-edge" fill="none" stroke="#D5C298" stroke-width="1" />
-      <path class="f-seam-up seam-glow" fill="none" stroke="#F2D27F" stroke-width="5" stroke-linecap="round" stroke-opacity=".4" />
-      <path class="f-seam-down seam-glow" fill="none" stroke="#F2D27F" stroke-width="5" stroke-linecap="round" stroke-opacity=".4" />
-      <path class="f-seam-up seam" fill="none" stroke="#C9A04A" stroke-width="1.5" stroke-linecap="round" />
-      <path class="f-seam-down seam" fill="none" stroke="#C9A04A" stroke-width="1.5" stroke-linecap="round" />
-    `;
+    /* ===== 2. KOVERTA — svaki SVG ima svoje boje (radi i na iPhone-u) ===== */
+    const PETAL = 'M0 -3 C-6 -8,-6 -16,0 -19 C6 -16,6 -8,0 -3Z';
+    const LEAF = 'M0 0 C4 -5,11 -5,16 0 C11 5,4 5,0 0Z';
+    const VINE = 'M10 40 C34 120, 8 200, 40 270 S 30 420, 58 500 S 20 640, 26 770';
+
+    function petals(stroke, w) {
+      let s = '';
+      for (let k = 0; k < 5; k++) s += `<path d="${PETAL}" transform="rotate(${k * 72})" stroke="${stroke}" stroke-width="${w}" />`;
+      return s;
+    }
+    function flower(x, y, sc) {
+      return `<g transform="translate(${x} ${y}) scale(${sc})" fill="none" stroke-linejoin="round">
+        <g transform="translate(-.8 -.8)">${petals('#FFFFFF', 1.8)}</g>
+        ${petals('#D6C5A0', 1.1)}
+        <circle r="3.4" stroke="#D0BD95" stroke-width="1" />
+        <circle r="1.2" fill="#D0BD95" />
+      </g>`;
+    }
+    function leaf(x, y, rot) {
+      return `<g transform="translate(${x} ${y}) rotate(${rot})" fill="none">
+        <path d="${LEAF}" stroke="#FFFFFF" stroke-width="1.6" transform="translate(-.7 -.7)" />
+        <path d="${LEAF}" stroke="#D6C5A0" stroke-width="1" />
+        <path d="M1 0 H14" stroke="#D6C5A0" stroke-width=".6" />
+      </g>`;
+    }
+    function branch(x, y, flip, fill, stroke, extra) {
+      return `<g transform="translate(${x} ${y})${flip ? ' scale(1 -1)' : ''}" fill="${fill}" stroke="${stroke}" stroke-width=".7" ${extra || ''}>
+        <path d="M0 0 C-8 -14,-18 -30,-36 -46" fill="none" stroke-width="1.2" />
+        <path d="M-6 -10 C-2 -18,4 -20,9 -18 C5 -13,-1 -10,-6 -10Z" />
+        <path d="M-10 -17 C-20 -18,-25 -14,-25 -9 C-19 -10,-14 -13,-10 -17Z" />
+        <path d="M-17 -27 C-14 -36,-8 -39,-3 -37 C-7 -31,-12 -28,-17 -27Z" />
+        <path d="M-23 -34 C-33 -35,-38 -30,-38 -26 C-32 -27,-27 -30,-23 -34Z" />
+        <ellipse cx="-38" cy="-49" rx="3" ry="5.2" transform="rotate(-40 -38 -49)" />
+      </g>`;
+    }
 
     function bz(a, b, c, d, t) {
       const u = 1 - t;
@@ -898,46 +812,96 @@
         u*u*u*a[1] + 3*u*u*t*b[1] + 3*u*t*t*c[1] + t*t*t*d[1]
       ];
     }
-    function scallopPts(pts, amp, dir) {
-      let s = '';
+    function quadLen(a, c, b) {
+      let L = 0, prev = a;
+      for (let i = 1; i <= 8; i++) {
+        const t = i / 8, u = 1 - t;
+        const p = [u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]];
+        L += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+        prev = p;
+      }
+      return L;
+    }
+    function scallop(pts, amp, dir) {
+      let d = '', len = 0;
       for (let i = 0; i < pts.length - 1; i++) {
-        const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
-        const mx = (ax + bx) / 2, my = (ay + by) / 2;
-        let nx = -(by - ay), ny = bx - ax;
+        const a = pts[i], b = pts[i + 1];
+        const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+        let nx = -(b[1] - a[1]), ny = b[0] - a[0];
         const l = Math.hypot(nx, ny) || 1;
         nx = nx / l * dir; ny = ny / l * dir;
-        s += ` Q${(mx + nx * amp * 2).toFixed(1)} ${(my + ny * amp * 2).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+        const c = [mx + nx * amp * 2, my + ny * amp * 2];
+        d += ` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+        len += quadLen(a, c, b);
       }
-      return s;
+      return { d, len };
     }
-    function buildEnvelope() {
-      const T = [40, -14], C = [173, 390], B = [40, 794], n = 14;
+
+    function envGeometry() {
+      const T = [40, -14], C = [173, 390], B = [40, 794], n = 12;
+      const c1 = [[72, 120], [150, 262]], c2 = [[150, 518], [72, 660]];
       const up = [], down = [];
-      for (let i = 0; i <= n; i++) up.push(bz(T, [72, 120], [150, 262], C, i / n));
-      for (let i = 0; i <= n; i++) down.push(bz(C, [150, 518], [72, 660], B, i / n));
+      for (let i = 0; i <= n; i++) up.push(bz(T, c1[0], c1[1], C, i / n));
+      for (let i = 0; i <= n; i++) down.push(bz(C, c2[0], c2[1], B, i / n));
       const all = up.concat(down.slice(1));
-      const edge = scallopPts(all, 4, -1);
-      const fillD = `M-40 -14 L${T[0]} ${T[1]}${edge} L-40 794 Z`;
-      const edgeD = `M${T[0]} ${T[1]}${edge}`;
-      const seamUp = `M${C[0]} ${C[1]}${scallopPts(up.slice().reverse(), 4, 1)}`;
-      const seamDown = `M${C[0]} ${C[1]}${scallopPts(down, 4, -1)}`;
-      const dotsD = 'M' + all.map(p => `${(p[0] - 10).toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
+      const e = scallop(all, 5, -1);
+      const su = scallop(up.slice().reverse(), 5, 1);
+      const sd = scallop(down, 5, -1);
 
-      document.getElementById('flap-left').innerHTML = FLAP_INNER;
-      document.getElementById('flap-right').innerHTML = `<g transform="translate(360 0) scale(-1 1)">${FLAP_INNER}</g>`;
+      const dense = [];
+      for (let i = 0; i <= 40; i++) dense.push(bz(T, c1[0], c1[1], C, i / 40));
+      for (let i = 1; i <= 40; i++) dense.push(bz(C, c2[0], c2[1], B, i / 40));
+      const toPath = (pts) => 'M' + pts.map(p => `${(p[0] - 11).toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
 
-      const setD = (cls, d) => document.querySelectorAll('#intro .' + cls).forEach(el => el.setAttribute('d', d));
-      setD('f-shadow', fillD); setD('f-fill', fillD); setD('f-edge', edgeD);
-      setD('f-dots', dotsD); setD('f-seam-up', seamUp); setD('f-seam-down', seamDown);
-
-      document.querySelectorAll('#intro .seam, #intro .seam-glow').forEach(p => {
-        const len = Math.ceil(p.getTotalLength()) + 2;
-        p.setAttribute('stroke-dasharray', len);
-        p.setAttribute('stroke-dashoffset', len);
-      });
+      return {
+        fill: `M-40 -14 L40 -14${e.d} L-40 794 Z`,
+        edge: `M40 -14${e.d}`,
+        up: `M173 390${su.d}`, upLen: Math.ceil(su.len) + 6,
+        down: `M173 390${sd.d}`, downLen: Math.ceil(sd.len) + 6,
+        dots: toPath(dense),
+        gdots: toPath(dense.filter(p => Math.abs(p[1] - 390) < 175))
+      };
     }
 
-    function buildSeal() {
+    function flapMarkup(p, G, mirror) {
+      const seam = (d, len, cls, stroke, w, op) =>
+        `<path class="${cls}" d="${d}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round"${op ? ` stroke-opacity="${op}"` : ''} style="stroke-dasharray:${len};stroke-dashoffset:${len}" />`;
+      const defs = `<defs>
+        <linearGradient id="${p}Fill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#F5EDDF" /><stop offset=".55" stop-color="#FDFAF4" /><stop offset="1" stop-color="#FFFFFF" />
+        </linearGradient>
+        <linearGradient id="${p}Gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F6DE9A" /><stop offset=".55" stop-color="#D9B262" /><stop offset="1" stop-color="#B0863A" />
+        </linearGradient>
+      </defs>`;
+      const body = `
+        <path d="${G.fill}" transform="translate(3 2)" fill="#7A5A20" fill-opacity=".1" />
+        <path d="${G.fill}" fill="url(#${p}Fill)" />
+        <path d="${VINE}" fill="none" stroke="#FFFFFF" stroke-width="1.8" transform="translate(-.7 -.7)" />
+        <path d="${VINE}" fill="none" stroke="#D6C5A0" stroke-width="1" />
+        ${leaf(20, 112, -35)}${leaf(30, 232, 25)}${leaf(38, 404, -30)}${leaf(38, 560, 30)}${leaf(24, 700, -25)}
+        ${flower(48, 158, 1.1)}${flower(30, 410, .85)}${flower(44, 630, 1.1)}
+        ${branch(150, 352, false, '#F1E9D9', '#D6C5A0')}
+        ${branch(150, 428, true, '#F1E9D9', '#D6C5A0')}
+        ${branch(150, 352, false, `url(#${p}Gold)`, '#C49A45', 'class="gold-bit" style="transition-delay:1.1s"')}
+        ${branch(150, 428, true, `url(#${p}Gold)`, '#C49A45', 'class="gold-bit" style="transition-delay:1.4s"')}
+        <path d="${G.dots}" fill="none" stroke="#D3BD8C" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0.1 4.6" />
+        <path class="gold-bit" style="transition-delay:.6s" d="${G.gdots}" fill="none" stroke="#D9AE4C" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 4.6" />
+        <path d="${G.edge}" fill="none" stroke="#FFFFFF" stroke-width="2" transform="translate(-1.2 0)" />
+        <path d="${G.edge}" fill="none" stroke="#D2BE92" stroke-width="1" />
+        ${seam(G.up, G.upLen, 'seam-glow', '#F4CF78', 10, .4)}
+        ${seam(G.down, G.downLen, 'seam-glow', '#F4CF78', 10, .4)}
+        ${seam(G.up, G.upLen, 'seam', '#D6A848', 2.2)}
+        ${seam(G.down, G.downLen, 'seam', '#D6A848', 2.2)}`;
+      return defs + (mirror ? `<g transform="translate(360 0) scale(-1 1)">${body}</g>` : body);
+    }
+
+    function bgMarkup() {
+      return `${flower(180, 112, 1.25)}${leaf(158, 128, 160)}${leaf(202, 128, 20)}${leaf(170, 80, -120)}
+              ${flower(180, 668, 1.25)}${leaf(158, 652, 200)}${leaf(202, 652, -20)}${leaf(190, 700, 60)}`;
+    }
+
+    function sealMarkup() {
       let d = '';
       const N = 72;
       for (let i = 0; i < N; i++) {
@@ -946,47 +910,77 @@
         d += (i ? 'L' : 'M') + (Math.cos(a) * r).toFixed(2) + ' ' + (Math.sin(a) * r).toFixed(2);
       }
       d += 'Z';
-      document.getElementById('seal-blob').setAttribute('d', d);
-      document.getElementById('seal-shadow').setAttribute('d', d);
 
-      // Lovorov venac iznad i ispod inicijala (ne dodiruje slova)
-      let s = '';
+      let laurel = '';
       const r = 23;
       const arc = (a0, a1) => {
-        const p = a => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r];
-        const [x0, y0] = p(a0), [x1, y1] = p(a1);
-        s += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#D3AE5E" stroke-width=".8" />`;
+        const pt = a => [Math.cos(a * Math.PI / 180) * r, Math.sin(a * Math.PI / 180) * r];
+        const [x0, y0] = pt(a0), [x1, y1] = pt(a1);
+        laurel += `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="#D3AE5E" stroke-width=".8" />`;
         for (let a = a0 + 8; a <= a1 - 6; a += 16) {
           const rad = a * Math.PI / 180, tang = a + 90;
           [[r + 2.6, tang - 28], [r - 2.6, tang + 28]].forEach(([rr, rot]) => {
             const x = Math.cos(rad) * rr, y = Math.sin(rad) * rr;
-            s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.3" ry="1.4" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" />`;
+            laurel += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3.3" ry="1.4" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" />`;
           });
         }
       };
       arc(210, 330);
       arc(30, 150);
-      document.getElementById('seal-laurel').innerHTML = s;
+
+      return `<defs>
+          <radialGradient id="sWax" cx=".38" cy=".32" r=".78">
+            <stop offset="0" stop-color="#B43C52" /><stop offset=".45" stop-color="#7E1F31" /><stop offset="1" stop-color="#4B0E1B" />
+          </radialGradient>
+          <radialGradient id="sIn" cx=".42" cy=".38" r=".7">
+            <stop offset="0" stop-color="#93293C" /><stop offset="1" stop-color="#5E1323" />
+          </radialGradient>
+          <linearGradient id="sGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#F8E6AE" /><stop offset=".5" stop-color="#D6B264" /><stop offset="1" stop-color="#A97F2F" />
+          </linearGradient>
+        </defs>
+        <path d="${d}" transform="translate(1.5 3)" fill="#3E0B16" fill-opacity=".25" />
+        <path d="${d}" fill="url(#sWax)" />
+        <circle r="34.5" fill="none" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="1" />
+        <circle r="33" fill="none" stroke="#3E0B16" stroke-opacity=".42" stroke-width="2.2" />
+        <circle r="31" fill="url(#sIn)" />
+        <g fill="url(#sGold)">${laurel}</g>
+        <text y="5.5" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="15" letter-spacing=".5" fill="url(#sGold)">E&amp;M</text>
+        <ellipse cx="-16" cy="-24" rx="12" ry="5" transform="rotate(-30 -16 -24)" fill="#FFFFFF" fill-opacity=".14" />`;
+    }
+
+    function buildEnvelope() {
+      const G = envGeometry();
+      document.getElementById('env-bg').innerHTML = bgMarkup();
+      document.getElementById('flap-left').innerHTML = flapMarkup('L', G, false);
+      document.getElementById('flap-right').innerHTML = flapMarkup('R', G, true);
+      document.getElementById('seal-svg').innerHTML = sealMarkup();
     }
 
     function buildSparks() {
       const host = document.getElementById('sparks');
-      const spots = [[-5,-170],[7,-128],[-9,-92],[4,-58],[-14,-40],[12,-30],[-12,36],[14,44],[-6,62],[9,96],[-8,134],[5,172]];
+      const spots = [[-5,-190],[7,-150],[-9,-112],[4,-80],[-14,-52],[12,-34],[-18,-18],[18,22],[-12,40],[14,56],[-6,84],[9,116],[-8,150],[5,188],[-30,-130],[28,130]];
       spots.forEach(([x, y]) => {
         const s = document.createElement('span');
         s.className = 'spark';
         s.style.left = `calc(50% + ${x}px)`;
         s.style.top = `calc(50% + ${y}px)`;
         s.style.animationDelay = (R() * 2.2).toFixed(2) + 's';
-        s.style.animationDuration = (1.8 + R() * 1.4).toFixed(2) + 's';
+        s.style.animationDuration = (1.6 + R() * 1.4).toFixed(2) + 's';
         host.appendChild(s);
       });
     }
 
-    /* ===== 3. ZLATNE ISKRICE (BOKEH) — unapred iscrtan sprite, pauza pri skrolu ===== */
+    /* ===== 3. ZLATNE ISKRICE (BOKEH) ===== */
     const FX = { c: null, ctx: null, w: 0, h: 0, items: [], raf: 0, running: false, sprite: null, heroVisible: true };
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let isScrolling = false;
+    let isScrolling = false, scrollIdle = null;
+
+    window.addEventListener('scroll', () => {
+      isScrolling = true;
+      clearTimeout(scrollIdle);
+      scrollIdle = setTimeout(() => { isScrolling = false; }, 160);
+    }, { passive: true });
 
     function makeSprite() {
       const s = document.createElement('canvas');
@@ -1026,7 +1020,7 @@
     function fxLoop() {
       if (!FX.running) return;
       FX.raf = requestAnimationFrame(fxLoop);
-      if (isScrolling || !FX.heroVisible) return; // ne crtamo dok se skroluje ili kad hero nije na ekranu
+      if (isScrolling || !FX.heroVisible) return;
       const ctx = FX.ctx;
       ctx.clearRect(0, 0, FX.w, FX.h);
       for (const p of FX.items) {
@@ -1049,48 +1043,41 @@
     }
     function stopFx() { FX.running = false; cancelAnimationFrame(FX.raf); }
 
-    /* ===== 4. UČITAVANJE (zlatno punjenje) I OTVARANJE ===== */
-    let hasOpened = false, introReady = false, openQueued = false;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        FX.heroVisible = entries[0].isIntersecting;
+        document.getElementById('fx-canvas').classList.toggle('away', !FX.heroVisible);
+      }, { threshold: 0.05 }).observe(document.getElementById('hero-section'));
+    }
+
+    /* ===== 4. ZLATNO PUNJENJE I OTVARANJE ===== */
+    let hasOpened = false;
     let openTimers = [];
     const later = (fn, ms) => openTimers.push(setTimeout(fn, ms));
-    const setCta = (t) => { document.getElementById('intro-cta').textContent = t; };
 
     function startIntroFill() {
       const intro = document.getElementById('intro');
-      requestAnimationFrame(() => requestAnimationFrame(() => intro.classList.add('filling')));
-      const minWait = new Promise(r => setTimeout(r, 3600));
-      const imgReady = new Promise(r => {
-        const im = new Image();
-        im.onload = im.onerror = () => r();
-        im.src = 'pozadina.png';
-        setTimeout(r, 9000);
-      });
-      Promise.all([minWait, imgReady]).then(() => {
-        introReady = true;
-        intro.classList.add('ready');
-        if (openQueued) { openQueued = false; runOpen(); }
-        else setCta('DODIRNITE DA OTVORITE');
-      });
+      if (intro.classList.contains('filling')) return;
+      void intro.offsetWidth; // pretraživač "vidi" početno stanje
+      intro.classList.add('filling');
+      document.querySelectorAll('#intro .seam, #intro .seam-glow').forEach(p => { p.style.strokeDashoffset = '0'; });
     }
 
     function openInvitation() {
       if (hasOpened) return;
       hasOpened = true;
       startMusic(); // mora biti unutar dodira
-      if (introReady) runOpen();
-      else { openQueued = true; setCta('OTVARAMO…'); }
-    }
+      startIntroFill();
 
-    function runOpen() {
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
       const fx = document.getElementById('fx-canvas');
 
-      intro.classList.add('opening');                                    // pečat nestaje, zlatni sjaj
-      later(() => intro.classList.add('parting'), 450);                  // krila se razmiču
-      later(() => { fx.classList.remove('low'); startFx(); }, 800);      // zlatne iskrice
+      intro.classList.add('opening');
+      later(() => intro.classList.add('parting'), 450);
+      later(() => { fx.classList.remove('low'); startFx(); }, 800);
       later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, 1700);
-      later(() => intro.classList.add('is-gone'), 1900);                 // pretapanje u sliku
+      later(() => intro.classList.add('is-gone'), 1900);
       later(() => fx.classList.add('low'), 3400);
     }
 
@@ -1098,7 +1085,6 @@
       openTimers.forEach(clearTimeout);
       openTimers = [];
       hasOpened = false;
-      openQueued = false;
       window.scrollTo({ top: 0 });
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
@@ -1110,38 +1096,16 @@
       intro.classList.remove('no-trans');
       intro.classList.remove('is-gone');
       document.body.classList.add('locked');
-      if (introReady) setCta('DODIRNITE DA OTVORITE');
     }
 
-    /* ===== 5. SKROL: dubina + pauza efekata dok se skroluje ===== */
-    const heroPlx = document.getElementById('hero-plx');
-    const heroText = document.getElementById('hero-text');
-    let plxTick = false, lastPlxY = -1, scrollIdle = null;
-
-    window.addEventListener('scroll', () => {
-      if (!isScrolling) { isScrolling = true; document.body.classList.add('scrolling'); }
-      clearTimeout(scrollIdle);
-      scrollIdle = setTimeout(() => { isScrolling = false; document.body.classList.remove('scrolling'); }, 180);
-
-      if (plxTick) return;
-      plxTick = true;
-      requestAnimationFrame(() => {
-        const y = Math.round(Math.min(window.scrollY, window.innerHeight * 1.2));
-        if (y !== lastPlxY) {
-          lastPlxY = y;
-          heroPlx.style.transform = `translate3d(0, ${(y * .3).toFixed(1)}px, 0)`;
-          heroText.style.transform = `translate3d(0, ${(y * .15).toFixed(1)}px, 0)`;
-        }
-        plxTick = false;
+    /* ===== 5. PRESIJAVANJE SAMO ZA VIDLJIV TEKST ===== */
+    function initShine() {
+      const els = document.querySelectorAll('.gold-text, .wine-text');
+      if (!('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('shine-on')); return; }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => e.target.classList.toggle('shine-on', e.isIntersecting));
       });
-    }, { passive: true });
-
-    // Iskrice samo dok je hero na ekranu
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver((entries) => {
-        FX.heroVisible = entries[0].isIntersecting;
-        document.getElementById('fx-canvas').classList.toggle('away', !FX.heroVisible);
-      }, { threshold: 0.05 }).observe(document.getElementById('hero-section'));
+      els.forEach(e => io.observe(e));
     }
 
     /* ===== 6. ODBROJAVANJE ===== */
@@ -1316,10 +1280,10 @@
 
     /* ===== POKRETANJE ===== */
     buildEnvelope();
-    buildSeal();
     buildSparks();
     setupFx();
-    startIntroFill();
+    initShine();
+    setTimeout(startIntroFill, 300); // zlatno punjenje kreće samo od sebe
 
     window.addEventListener('load', () => {
       tickCountdown();
