@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="sr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Emilija &amp; Mladen — Pozivnica za venčanje | 07.03.2027.</title>
+  <meta name="theme-color" content="#F6EEE0" />
+  <link rel="preload" as="image" href="1796521745978_image.webp" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pearl: '#FAF7F2', ivory: '#F6F0E6', champagne: '#EFE3CE',
+            gold: '#C9A456', goldLight: '#EAD29B', goldDeep: '#8F671E',
+            taupe: '#4E3F31', taupeSoft: '#847260', wine: '#6E1A2A'
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FAF7F2 56%, #EFE4D1 100%);
+      color: #4E3F31; font-family: 'Montserrat', sans-serif; overflow-x: hidden;
+    }
+    body.locked { overflow: hidden; height: 100svh; }
+    .no-trans, .no-trans * { transition: none !important; }
+
+    .invitation-shell {
+      position: relative; width: 100%; max-width: 460px; margin: 0 auto; min-height: 100vh;
+      background: linear-gradient(180deg, #FAF7F2 0%, #FFFFFF 45%, #FAF7F2 100%);
+      box-shadow: 0 24px 80px rgba(143,103,30,0.14), 0 0 0 1px rgba(201,164,86,0.25);
+      overflow: hidden;
+    }
+    @media (max-width: 480px) { .invitation-shell { max-width: 100%; box-shadow: none; } }
+
+    .gold-text {
+      background: linear-gradient(115deg, #845D18 0%, #C9A456 28%, #F4E0A6 50%, #C9A456 72%, #845D18 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer 7s ease-in-out infinite;
+    }
+    .gold-text-soft {
+      background: linear-gradient(115deg, #8F671E 0%, #C9A456 50%, #8F671E 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .wine-text {
+      background: linear-gradient(115deg, #3E0B16 0%, #6E1A2A 30%, #A8475C 50%, #6E1A2A 70%, #3E0B16 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      animation: shimmer 8s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    /* Prostor oko ukrasnih slova da se ništa ne odseče */
+    .font-script.gold-text, .font-script.wine-text {
+      padding: .25em .3em .15em;
+      margin: -.25em -.3em -.15em;
+    }
+
+    .glass-gold {
+      background: linear-gradient(155deg, rgba(255,255,255,0.88), rgba(250,247,242,0.68));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,164,86,0.38);
+      box-shadow: 0 14px 36px rgba(143,103,30,0.08), inset 0 1px 0 rgba(255,255,255,0.96);
+    }
+    .gold-pill-btn {
+      background: linear-gradient(145deg, rgba(255,255,255,0.94), rgba(239,227,206,0.78));
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(201,164,86,0.52);
+      box-shadow: 0 8px 20px rgba(143,103,30,0.1), inset 0 1px 0 rgba(255,255,255,0.95);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .gold-pill-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(143,103,30,0.18); border-color: rgba(143,103,30,0.75); }
+    .gold-pill-btn:active { transform: scale(0.97); }
+    .gold-submit-btn {
+      background: linear-gradient(115deg, #9C7224 0%, #DFBC6E 50%, #9C7224 100%);
+      background-size: 200% auto;
+      box-shadow: 0 12px 26px rgba(143,103,30,0.26), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: background-position .45s ease, transform .2s ease, box-shadow .3s ease;
+    }
+    .gold-submit-btn:hover { background-position: right center; box-shadow: 0 14px 30px rgba(143,103,30,0.34); }
+    .gold-submit-btn:active { transform: scale(0.985); }
+
+    #yt-hidden-host {
+      position: fixed; bottom: 0; right: 0; width: 200px; height: 200px;
+      opacity: 0.01; pointer-events: none; z-index: -1; overflow: hidden;
+    }
+
+    /* ============ 1. UVOD — BELO-ZLATNA ČIPKASTA KOVERTA ============ */
+    #intro {
+      position: fixed; inset: 0; z-index: 80; background: #F4EADB;
+      cursor: pointer; overflow: hidden;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+    #intro.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+    #intro > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    #intro-glow {
+      opacity: 0; transform: scale(.3);
+      transform-box: fill-box; transform-origin: center;
+      transition: opacity 1.2s ease .1s, transform 1.8s cubic-bezier(.22,1,.36,1) .1s;
+    }
+    #intro.opening #intro-glow { opacity: 1; transform: scale(1); }
+    #intro.parting #intro-glow { transform: scale(3); transition: transform 1.8s cubic-bezier(.5,0,.2,1); }
+
+    .flap-fill { transition: fill-opacity 1.2s ease .2s; }
+    #intro.opening .flap-fill { fill-opacity: .45; }
+
+    #flap-top, #flap-bottom { transition: transform 1.7s cubic-bezier(.65,0,.25,1); }
+    #intro.parting #flap-top { transform: translateY(-480px); }
+    #intro.parting #flap-bottom { transform: translateY(480px); }
+
+    #lace-bg, #tulle-bg { transition: opacity 1.2s ease .3s; }
+    #intro.parting #lace-bg, #intro.parting #tulle-bg { opacity: 0; }
+
+    #medallion { transform-box: fill-box; transform-origin: center; transition: opacity .8s ease, transform 1.2s cubic-bezier(.22,1,.36,1); }
+    #intro.opening #medallion { opacity: 0; transform: scale(1.45); }
+    .med-ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 2.6s ease-out infinite; }
+    @keyframes ringPulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.35); opacity: 0; } }
+
+    .intro-cta {
+      position: absolute; left: 0; right: 0; top: calc(50% + 86px);
+      text-align: center; color: #8F671E;
+      font: 500 11px 'Montserrat', sans-serif; letter-spacing: .36em;
+      text-shadow: 0 1px 6px rgba(255,255,255,.9);
+      animation: hintPulse 2.4s ease-in-out infinite;
+      transition: opacity .5s ease;
+    }
+    #intro.opening .intro-cta { opacity: 0; animation: none; }
+    @keyframes hintPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+
+    .intro-rays {
+      position: absolute; left: 50%; top: 50%; width: 180vmax; height: 180vmax; pointer-events: none;
+      transform: translate(-50%, -50%) scale(.3) rotate(0deg); opacity: 0;
+      background: repeating-conic-gradient(from 0deg, rgba(255,246,214,.75) 0deg 5deg, rgba(234,210,155,.08) 5deg 16deg, rgba(255,255,255,0) 16deg 24deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 25%, transparent 55%);
+      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 25%, transparent 55%);
+      transition: transform 2s cubic-bezier(.16,1,.3,1), opacity .9s ease;
+    }
+    #intro.parting .intro-rays { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(35deg); }
+
+    .intro-flash {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FFF8E8 45%, #F8EBD0 100%);
+      transition: opacity 1s ease;
+    }
+    #intro.parting .intro-flash { opacity: 1; transition-delay: .7s; }
+
+    /* ============ 2. HERO — TEKST GORE, SLIKA ISPOD ============ */
+    .hero-camera {
+      position: relative; width: 100%; min-height: 100svh; overflow: hidden;
+      background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 38%, #EEDFC8 100%);
+    }
+        .hero-img-area {
+      position: absolute; left: 0; right: 0; top: 9%; bottom: 0; overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+    }
+    .hero-plx, .hero-kb { position: absolute; inset: 0; will-change: transform; }
+    .hero-photo {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 32%;
+      transform: scale(1.3); filter: blur(4px) brightness(1.06);
+      transition: transform 2.9s cubic-bezier(.22,1,.36,1), filter 1.8s ease;
+      will-change: transform;
+    }
+    .hero-active .hero-photo { transform: scale(1.06); filter: none; }
+    .hero-active .hero-kb { animation: kenBurns 26s ease-in-out 3.2s infinite alternate; }
+    @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.05) translateY(-6px); } }
+
+    .hero-sun {
+      position: absolute; left: 55%; top: 30%; width: 140%; aspect-ratio: 1;
+      transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: screen;
+      background: radial-gradient(circle, rgba(255,230,170,.5) 0%, rgba(255,214,140,.18) 30%, rgba(255,214,140,0) 55%);
+      opacity: 0; transition: opacity 2s ease 1.2s;
+    }
+    .hero-active .hero-sun { opacity: 1; animation: sunBreath 6s ease-in-out 3s infinite; }
+    @keyframes sunBreath { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+
+    .hero-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 38%, rgba(255,246,222,.5) 50%, rgba(255,255,255,0) 62%);
+      transform: translateX(-130%);
+    }
+    .hero-active .hero-sheen { animation: sheen 2.6s ease-in-out 2.6s forwards; }
+    @keyframes sheen { to { transform: translateX(130%); } }
+
+    .hero-mist {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 14%; z-index: 3; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(250,247,242,0), #FAF7F2 95%);
+    }
+
+    /* Veliki tekst */
+        .hero-names {
+      display: flex; flex-direction: row; flex-wrap: nowrap;
+      align-items: baseline; justify-content: center; gap: .18em;
+      white-space: nowrap;
+      filter: drop-shadow(0 1px 8px rgba(255,255,255,.9));
+    }
+    .hero-name { font-size: min(14vw, 66px); line-height: 1.1; }
+    .hero-amp { font-size: min(7.5vw, 36px); line-height: 1; }
+
+    .hero-stagger {
+      opacity: 0; transform: translateY(16px); filter: blur(6px);
+      transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1), filter 1s ease;
+    }
+    .hero-active .hero-stagger { opacity: 1; transform: translateY(0); filter: blur(0); }
+    .hero-active .hero-stagger-1 { transition-delay: .5s; }
+    .hero-active .hero-stagger-2 { transition-delay: .8s; }
+    .hero-active .hero-stagger-4 { transition-delay: 3.3s; }
+    .hero-active .hero-stagger-5 { transition-delay: 3.8s; }
+
+    .name-write {
+      display: inline-block;
+      clip-path: inset(-60% 130% -60% -40%);
+      transition: clip-path 1.6s cubic-bezier(.65,0,.35,1);
+    }
+    .hero-active .name-write { clip-path: inset(-60% -40% -60% -40%); }
+    .hero-active .name-write-1 { transition-delay: 1.1s; }
+    .hero-active .name-write-2 { transition-delay: 2.2s; }
+    .amp-fade { opacity: 0; transform: scale(.6) rotate(-10deg); display: inline-block; transition: opacity .8s ease 1.9s, transform .9s cubic-bezier(.22,1,.36,1) 1.9s; }
+    .hero-active .amp-fade { opacity: 1; transform: scale(1) rotate(0); }
+
+    @keyframes scrollWheel { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+    .scroll-wheel { animation: scrollWheel 1.85s infinite ease-in-out; }
+
+    /* ============ OSTALE SEKCIJE ============ */
+    .arch-glass {
+      border-radius: 999px 999px 28px 28px;
+      background: linear-gradient(165deg, rgba(255,255,255,.92), rgba(250,247,242,.72));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(201,164,86,.44);
+      box-shadow: 0 20px 48px rgba(143,103,30,.08), inset 0 0 32px rgba(234,210,155,.16);
+    }
+    .heart-draw-path { stroke-dasharray: 165; stroke-dashoffset: 165; transition: stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .25s; }
+    .calendar-visible .heart-draw-path { stroke-dashoffset: 0; }
+
+    @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(540deg); opacity: 0; } }
+    .gold-confetti-piece { position: fixed; top: -12px; z-index: 95; pointer-events: none; border-radius: 2px; animation: confettiFall linear forwards; }
+
+    .reveal {
+      opacity: 0; transform: translateY(28px) scale(.985); filter: blur(5px);
+      transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1), filter 1s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    @keyframes tickPop { 0% { transform: translateY(-5px); opacity: .3; } 100% { transform: translateY(0); opacity: 1; } }
+    .tick { display: inline-block; animation: tickPop .45s cubic-bezier(.22,1,.36,1); }
+
+    #fx-canvas { position: fixed; inset: 0; z-index: 82; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
+    #fx-canvas.on { opacity: 1; }
+    #fx-canvas.low { z-index: 40; }
+
+    .floating-sound-btn { position: fixed; bottom: 18px; right: 16px; z-index: 60; }
+    .floating-loc-btn { position: fixed; bottom: 18px; left: 16px; z-index: 60; }
+    .music-hint {
+      position: fixed; bottom: 72px; right: 12px; z-index: 61;
+      padding: 8px 14px; border-radius: 999px; font-size: 11px; letter-spacing: .06em;
+      color: #8F671E; background: rgba(255,255,255,.96); border: 1px solid rgba(201,164,86,.55);
+      box-shadow: 0 8px 20px rgba(143,103,30,.18);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity .4s ease, transform .4s ease;
+    }
+    .music-hint.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    #music-toggle-btn.needs-tap { animation: btnPulse 2s ease-in-out infinite; }
+    @keyframes btnPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(201,164,86,.55); } 50% { box-shadow: 0 0 0 14px rgba(201,164,86,0); } }
+    @media (min-width: 500px) {
+      .floating-sound-btn { right: max(16px, calc(50% - 214px)); }
+      .floating-loc-btn { left: max(16px, calc(50% - 214px)); }
+      .music-hint { right: max(12px, calc(50% - 218px)); }
+    }
+    .wave-bar { width: 2.5px; height: 5px; border-radius: 99px; background: linear-gradient(180deg, #EAD29B 0%, #8F671E 100%); }
+    .is-playing .wave-bar:nth-child(1) { animation: soundWave .72s infinite ease-in-out; }
+    .is-playing .wave-bar:nth-child(2) { animation: soundWave .54s infinite ease-in-out .14s; }
+    .is-playing .wave-bar:nth-child(3) { animation: soundWave .84s infinite ease-in-out .24s; }
+    .is-playing .wave-bar:nth-child(4) { animation: soundWave .62s infinite ease-in-out .08s; }
+    @keyframes soundWave { 0%,100% { height: 4px; } 50% { height: 15px; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-active .hero-kb, .hero-active .hero-sun, .med-ring { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
+
+   <audio id="localAudio" src="Dance%20Me%20to%20the%20End%20of%20Love.mp3" loop preload="auto" playsinline></audio>
+  <div id="yt-hidden-host" aria-hidden="true"><div id="yt-player"></div></div>
+
+  <canvas id="fx-canvas" class="low" aria-hidden="true"></canvas>
+
+  <!-- ================= 1. UVOD: BELO-ZLATNA ČIPKASTA KOVERTA ================= -->
+  <div id="intro" role="button" tabindex="0" aria-label="Dodirnite da otvorite pozivnicu" onclick="openInvitation()" onkeydown="if(event.key==='Enter'||event.key===' ')openInvitation()">
+    <svg viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="ivoryBg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#FCF8F1" />
+          <stop offset=".5" stop-color="#F4EADB" />
+          <stop offset="1" stop-color="#EADCC4" />
+        </linearGradient>
+        <radialGradient id="introGlowGrad">
+          <stop offset="0" stop-color="#FFFFFF" />
+          <stop offset=".25" stop-color="#FFF1C9" />
+          <stop offset=".55" stop-color="#EFCB7E" stop-opacity=".75" />
+          <stop offset="1" stop-color="#D9A54A" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="introVignette" cx=".5" cy=".5" r=".75">
+          <stop offset=".55" stop-color="#B8913E" stop-opacity="0" />
+          <stop offset="1" stop-color="#8F671E" stop-opacity=".25" />
+        </radialGradient>
+        <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8F671E" />
+          <stop offset=".5" stop-color="#E6C77D" />
+          <stop offset="1" stop-color="#8F671E" />
+        </linearGradient>
+        <pattern id="tulle" width="4" height="4" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r=".55" fill="#B8913E" fill-opacity=".22" />
+        </pattern>
+
+        <g id="laceFlower">
+          <g fill="#FFFFFF" fill-opacity=".96" stroke="#C9A456" stroke-width=".5" stroke-opacity=".8">
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(45)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(90)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(135)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(180)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(225)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(270)" />
+            <ellipse cx="7" cy="0" rx="7" ry="3.6" transform="rotate(315)" />
+          </g>
+          <circle r="3.6" fill="#F6E7C4" stroke="#C9A456" stroke-width=".6" />
+          <circle r="1.2" fill="#C9A456" />
+        </g>
+        <g id="laceLeaf">
+          <path d="M0 0 C3 -4, 9 -4, 12 0 C9 4, 3 4, 0 0 Z" fill="#FFFFFF" fill-opacity=".92" stroke="#C9A456" stroke-width=".4" />
+          <path d="M0 0 H11" stroke="#C9A456" stroke-width=".3" />
+        </g>
+        <g id="laceTile">
+          <g fill="none" stroke="#CDB27A" stroke-width=".8" stroke-opacity=".8">
+            <path d="M0 48 C16 34, 32 62, 48 48 C64 34, 80 62, 96 48" />
+            <path d="M48 0 C34 16, 62 32, 48 48 C34 64, 62 80, 48 96" />
+          </g>
+          <use href="#laceFlower" transform="translate(48 48)" />
+          <use href="#laceFlower" transform="translate(0 0) scale(.65)" />
+          <use href="#laceFlower" transform="translate(96 0) scale(.65)" />
+          <use href="#laceFlower" transform="translate(0 96) scale(.65)" />
+          <use href="#laceFlower" transform="translate(96 96) scale(.65)" />
+          <use href="#laceLeaf" transform="translate(18 42) rotate(-30)" />
+          <use href="#laceLeaf" transform="translate(78 54) rotate(150)" />
+          <use href="#laceLeaf" transform="translate(54 18) rotate(-110)" />
+          <use href="#laceLeaf" transform="translate(42 78) rotate(70)" />
+          <g fill="#C9A456" fill-opacity=".6">
+            <circle cx="24" cy="24" r="1.2" /><circle cx="72" cy="24" r="1.2" />
+            <circle cx="24" cy="72" r="1.2" /><circle cx="72" cy="72" r="1.2" />
+          </g>
+        </g>
+        <pattern id="lace" width="96" height="96" patternUnits="userSpaceOnUse">
+          <use href="#laceTile" />
+        </pattern>
+        <pattern id="lace2" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="translate(30 22) scale(1.15)">
+          <use href="#laceTile" />
+        </pattern>
+        <filter id="flapShadow" x="-10%" y="-15%" width="120%" height="140%">
+          <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#8F671E" flood-opacity=".25" />
+        </filter>
+      </defs>
+
+      <rect width="360" height="780" fill="url(#ivoryBg)" />
+      <circle id="intro-glow" cx="180" cy="400" r="250" fill="url(#introGlowGrad)" />
+      <rect id="tulle-bg" width="360" height="780" fill="url(#tulle)" />
+      <rect id="lace-bg" width="360" height="780" fill="url(#lace)" opacity=".9" />
+
+      <g id="flap-top" filter="url(#flapShadow)">
+        <path id="flap-top-fill" class="flap-fill" fill="#FFFDF8" fill-opacity=".82" />
+        <path id="flap-top-lace" fill="url(#lace2)" />
+        <path id="flap-top-edge" fill="none" stroke="#B8913E" stroke-width="1.6" />
+        <path id="flap-top-edge2" fill="none" stroke="#C9A456" stroke-opacity=".7" stroke-width=".7" stroke-dasharray="2 2" transform="translate(0 -7)" />
+      </g>
+      <g id="flap-bottom" filter="url(#flapShadow)">
+        <path id="flap-bottom-fill" class="flap-fill" fill="#FFFDF8" fill-opacity=".82" />
+        <path id="flap-bottom-lace" fill="url(#lace2)" />
+        <path id="flap-bottom-edge" fill="none" stroke="#B8913E" stroke-width="1.6" />
+        <path id="flap-bottom-edge2" fill="none" stroke="#C9A456" stroke-opacity=".7" stroke-width=".7" stroke-dasharray="2 2" transform="translate(0 7)" />
+      </g>
+
+      <g id="medallion">
+        <circle class="med-ring" cx="180" cy="400" r="60" fill="none" stroke="#C9A456" stroke-width="1.2" />
+        <g transform="translate(180 400)">
+          <use href="#laceLeaf" transform="rotate(-20) translate(60 0) scale(1.2)" />
+          <use href="#laceLeaf" transform="rotate(20) translate(60 0) scale(1.2)" />
+          <use href="#laceLeaf" transform="rotate(160) translate(60 0) scale(1.2)" />
+          <use href="#laceLeaf" transform="rotate(200) translate(60 0) scale(1.2)" />
+        </g>
+        <circle cx="180" cy="400" r="60" fill="#FFFDF8" fill-opacity=".94" stroke="url(#goldGrad)" stroke-width="1.6" />
+        <circle cx="180" cy="400" r="53" fill="none" stroke="#C9A456" stroke-opacity=".7" stroke-width=".6" stroke-dasharray="1.5 2.5" />
+        <text x="180" y="413" text-anchor="middle" font-family="Great Vibes, cursive" font-size="38" fill="url(#goldGrad)">E &amp; M</text>
+      </g>
+
+      <rect width="360" height="780" fill="url(#introVignette)" />
+    </svg>
+
+    <p class="intro-cta">DODIRNITE DA OTVORITE</p>
+    <div class="intro-rays" aria-hidden="true"></div>
+    <div class="intro-flash" aria-hidden="true"></div>
+  </div>
+
+  <!-- ================= GLAVNI SADRŽAJ ================= -->
+  <div class="invitation-shell">
+
+    <a href="#locations-section" aria-label="Lokacije" title="Lokacije" class="floating-loc-btn w-11 h-11 rounded-full glass-gold flex items-center justify-center text-goldDeep hover:scale-105 active:scale-95 transition">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+      </svg>
+    </a>
+
+    <div id="music-hint" class="music-hint" onclick="toggleMusic()">Dodirnite za muziku ♪</div>
+
+    <button id="music-toggle-btn" type="button" onclick="toggleMusic()" aria-label="Uključi ili pauziraj muziku" title="Muzika" class="floating-sound-btn w-11 h-11 rounded-full glass-gold flex items-center justify-center text-goldDeep hover:scale-105 active:scale-95 transition">
+      <div id="music-icon-paused" class="flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l11-2v11M9 19a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0zm11-4a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 3l18 18" />
+        </svg>
+      </div>
+      <div id="music-icon-playing" class="hidden items-end gap-[2.5px] h-4" aria-hidden="true">
+        <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+      </div>
+    </button>
+
+    <!-- ================= 2. HERO ================= -->
+    <section id="hero-section" class="hero-camera flex flex-col justify-between">
+      <div class="hero-img-area">
+        <div class="hero-plx" id="hero-plx">
+          <div class="hero-kb">
+            <img src="1796521745978_image.webp" alt="Emilija i Mladen ispred crkve" class="hero-photo" onerror="this.style.display='none'" />
+          </div>
+        </div>
+        <div class="hero-sun" aria-hidden="true"></div>
+        <div class="hero-sheen" aria-hidden="true"></div>
+      </div>
+      <div class="hero-mist" aria-hidden="true"></div>
+
+      <div id="hero-text" class="relative z-20 px-4 pt-8 text-center">
+        <div class="hero-stagger hero-stagger-1 flex justify-center mb-2">
+          <svg class="w-64 h-8 opacity-90" viewBox="0 0 280 34" fill="none" aria-hidden="true">
+            <path d="M12 18 C48 18, 66 8, 96 16 C116 21, 130 14, 140 6 C150 14, 164 21, 184 16 C214 8, 232 18, 268 18" stroke="#B8913E" stroke-width="1.2" stroke-linecap="round" />
+            <path d="M120 16 C128 10, 134 10, 140 20 C146 10, 152 10, 160 16" stroke="#B8913E" stroke-width="1" />
+            <circle cx="140" cy="6" r="2.2" fill="#B8913E" />
+            <circle cx="96" cy="16" r="1.8" fill="#B8913E" />
+            <circle cx="184" cy="16" r="1.8" fill="#B8913E" />
+          </svg>
+        </div>
+
+        <p class="hero-stagger hero-stagger-2 font-serif text-[13px] sm:text-[14px] uppercase tracking-[0.3em] font-semibold text-[#5A2030]">
+          POZIVAMO VAS NA NAŠE VENČANJE
+        </p>
+
+        <h1 class="hero-names mt-3">
+          <span class="name-write name-write-1 hero-name font-script wine-text">Emilija</span>
+          <span class="amp-fade hero-amp font-serif italic gold-text-soft">&amp;</span>
+          <span class="name-write name-write-2 hero-name font-script wine-text">Mladen</span>
+        </h1>
+
+        <div class="hero-stagger hero-stagger-4 mt-3 flex flex-col items-center">
+          <svg class="w-4 h-5" viewBox="0 0 12 16" fill="none" aria-hidden="true">
+            <path d="M6 0.5V15.5M2 4H10M3.5 11.5L8.5 9.5" stroke="#B8913E" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <div class="mt-1.5 flex items-center justify-center gap-3">
+            <span class="w-12 h-[1px] bg-gradient-to-r from-transparent to-gold/80"></span>
+            <span class="font-serif text-[19px] tracking-[0.34em] text-[#5A2030] font-semibold">07 · 03 · 2027</span>
+            <span class="w-12 h-[1px] bg-gradient-to-l from-transparent to-gold/80"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stagger hero-stagger-5 relative z-20 pb-6 pt-10 flex flex-col items-center justify-end">
+        <a href="#family-section" class="flex flex-col items-center gap-1.5 text-taupe/90 hover:text-goldDeep transition">
+          <span class="text-[10px] uppercase tracking-[0.3em] font-semibold drop-shadow-[0_1px_6px_rgba(255,255,255,0.95)]">SKROLUJTE DO POTVRDE</span>
+          <div class="w-5 h-8 rounded-full border border-taupe/60 flex justify-center pt-1.5 bg-white/55 backdrop-blur-sm">
+            <span class="scroll-wheel w-1 h-2 rounded-full bg-goldDeep"></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= 3. POZIV PORODICA ================= -->
+    <section id="family-section" class="relative px-5 py-14">
+      <div class="reveal relative max-w-[380px] mx-auto">
+        <div class="arch-glass relative px-7 pt-12 pb-11 text-center">
+          <div class="pointer-events-none absolute inset-2.5 rounded-t-[999px] rounded-b-[22px] border border-gold/25"></div>
+          <div class="flex justify-center mb-4">
+            <svg class="w-28 h-12" viewBox="0 0 120 48" fill="none" aria-hidden="true">
+              <path d="M12 34 Q60 12 108 34" stroke="#C9A456" stroke-width="1" />
+              <ellipse cx="34" cy="24" rx="7" ry="3" transform="rotate(-18 34 24)" fill="#EAD29B" fill-opacity="0.65" />
+              <ellipse cx="86" cy="24" rx="7" ry="3" transform="rotate(18 86 24)" fill="#EAD29B" fill-opacity="0.65" />
+              <circle cx="60" cy="22" r="7" fill="#FFFFFF" stroke="#C9A456" stroke-width="1" />
+              <circle cx="48" cy="25" r="4.5" fill="#F7E6DF" stroke="#C9A456" stroke-width="0.8" />
+              <circle cx="72" cy="25" r="4.5" fill="#F7E6DF" stroke="#C9A456" stroke-width="0.8" />
+            </svg>
+          </div>
+          <h2 class="font-script text-[44px] leading-tight gold-text mb-4">Dragi naši,</h2>
+          <p class="font-serif text-[19px] leading-[1.75] text-taupe">
+            Porodice <span class="font-semibold text-goldDeep">Vučić</span> i
+            <span class="font-semibold text-goldDeep">Anastasović</span> sa velikom radošću i ponosom pozivaju Vas da svojim prisustvom uveličate dan venčanja naše dece
+            <span class="font-semibold text-wine">Emilije &amp; Mladena</span>, u nedelju,
+            <span class="font-semibold text-goldDeep">7. marta 2027. godine</span> u Leskovcu.
+          </p>
+          <div class="w-20 h-[1px] mx-auto my-6 bg-gradient-to-r from-transparent via-gold/65 to-transparent"></div>
+          <p class="font-script text-[36px] leading-snug wine-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. ODBROJAVANJE I KALENDAR ================= -->
+    <section id="countdown-section" class="relative px-5 py-10 text-center">
+      <div class="reveal">
+        <p class="text-[10px] uppercase tracking-[0.36em] font-medium gold-text-soft mb-1.5">DO NAŠEG DANA</p>
+        <h2 class="font-script text-[46px] leading-tight gold-text mb-5">Odbrojavanje</h2>
+        <div class="glass-gold rounded-2xl py-5 px-2 grid grid-cols-4 items-center max-w-[380px] mx-auto">
+          <div class="px-1 border-r border-gold/25">
+            <div class="font-serif text-3xl font-semibold"><span id="cd-days" class="gold-text">000</span></div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-taupeSoft mt-1">DANA</div>
+          </div>
+          <div class="px-1 border-r border-gold/25">
+            <div class="font-serif text-3xl font-semibold"><span id="cd-hours" class="gold-text">00</span></div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-taupeSoft mt-1">SATI</div>
+          </div>
+          <div class="px-1 border-r border-gold/25">
+            <div class="font-serif text-3xl font-semibold"><span id="cd-minutes" class="gold-text">00</span></div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-taupeSoft mt-1">MINUTA</div>
+          </div>
+          <div class="px-1">
+            <div class="font-serif text-3xl font-semibold"><span id="cd-seconds" class="gold-text">00</span></div>
+            <div class="text-[9px] uppercase tracking-[0.2em] text-taupeSoft mt-1">SEKUNDI</div>
+          </div>
+        </div>
+        <p class="mt-4 font-serif italic text-[18px] text-taupe">Nedelja, 7. mart 2027. · 14:00</p>
+      </div>
+
+      <div id="march-calendar" class="reveal mt-7 max-w-[360px] mx-auto glass-gold rounded-3xl px-5 py-6">
+        <div class="flex items-center justify-between mb-4 px-1">
+          <span class="text-[10px] uppercase tracking-[0.3em] gold-text-soft font-semibold">MART 2027</span>
+          <span class="font-serif italic text-sm text-taupeSoft">Nedelja, 7. mart</span>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-wider text-goldDeep/85 font-medium mb-2">
+          <span>Pon</span><span>Uto</span><span>Sre</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span>
+        </div>
+        <div class="grid grid-cols-7 gap-y-2.5 text-sm font-serif text-taupe items-center">
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+          <span class="relative inline-flex items-center justify-center w-9 h-9 mx-auto font-semibold text-wine">
+            <svg class="absolute inset-0 w-9 h-9 pointer-events-none" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path class="heart-draw-path" d="M22 36 C12 29, 6 22, 6 15 C6 9.5, 10.5 6, 15.5 6 C18.8 6, 21 7.8, 22 10.2 C23 7.8, 25.2 6, 28.5 6 C33.5 6, 38 9.5, 38 15 C38 22, 32 29, 22 36 Z" stroke="#C9A456" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="relative z-10 text-base">7</span>
+          </span>
+          <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+          <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
+          <span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span>
+          <span>29</span><span>30</span><span>31</span>
+        </div>
+        <div class="mt-6 pt-4 border-t border-gold/20">
+          <button type="button" onclick="downloadIcs()" class="gold-pill-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-[10px] uppercase tracking-[0.22em] font-medium text-goldDeep">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+            </svg>
+            <span>Dodaj u kalendar (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. SATNICA I LOKACIJE ================= -->
+    <section id="locations-section" class="relative px-5 py-12">
+      <div class="reveal text-center mb-9">
+        <p class="text-[10px] uppercase tracking-[0.36em] font-medium gold-text-soft mb-1.5">SATNICA I LOKACIJE</p>
+        <h2 class="font-script text-[46px] leading-tight gold-text">Program dana</h2>
+      </div>
+
+      <div class="relative max-w-[380px] mx-auto pl-6">
+        <div class="absolute left-[29px] top-4 bottom-4 w-[1.5px] bg-gradient-to-b from-gold/20 via-gold/70 to-gold/20" aria-hidden="true"></div>
+        <div class="space-y-6">
+          <div class="reveal relative flex items-start gap-4">
+            <div class="relative z-10 w-12 h-12 shrink-0 rounded-full glass-gold flex items-center justify-center text-goldDeep -ml-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M10 5h4M7 12l5-4 5 4M6 21v-9h12v9M10 21v-4a2 2 0 014 0v4" /></svg>
+            </div>
+            <div class="glass-gold rounded-2xl px-4 py-3.5 flex-1">
+              <span class="font-serif text-xl font-semibold gold-text">14:00</span>
+              <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-taupe mt-0.5">Crkveno venčanje</h3>
+              <p class="font-serif text-[16px] text-taupeSoft">Gradska crkva Sveta Trojica, Leskovac</p>
+            </div>
+          </div>
+          <div class="reveal relative flex items-start gap-4">
+            <div class="relative z-10 w-12 h-12 shrink-0 rounded-full glass-gold flex items-center justify-center text-goldDeep -ml-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 15v6M7 4h10l-1 7a4 4 0 01-8 0L7 4z" /></svg>
+            </div>
+            <div class="glass-gold rounded-2xl px-4 py-3.5 flex-1">
+              <span class="font-serif text-xl font-semibold gold-text">15:30</span>
+              <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-taupe mt-0.5">Okupljanje gostiju</h3>
+              <p class="font-serif text-[16px] text-taupeSoft">Bavka Sky restoran, Leskovac</p>
+            </div>
+          </div>
+          <div class="reveal relative flex items-start gap-4">
+            <div class="relative z-10 w-12 h-12 shrink-0 rounded-full glass-gold flex items-center justify-center text-goldDeep -ml-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="14" r="5" /><circle cx="14.5" cy="14" r="5" /><path d="M9.5 6l1.5 2-1.5 1-1.5-1 1.5-2z" /></svg>
+            </div>
+            <div class="glass-gold rounded-2xl px-4 py-3.5 flex-1">
+              <span class="font-serif text-xl font-semibold gold-text">16:30</span>
+              <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-taupe mt-0.5">Građansko venčanje u restoranu</h3>
+              <p class="font-serif text-[16px] text-taupeSoft">Bavka Sky restoran</p>
+            </div>
+          </div>
+          <div class="reveal relative flex items-start gap-4">
+            <div class="relative z-10 w-12 h-12 shrink-0 rounded-full glass-gold flex items-center justify-center text-goldDeep -ml-5">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zm12-2a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </div>
+            <div class="glass-gold rounded-2xl px-4 py-3.5 flex-1">
+              <span class="font-serif text-xl font-semibold gold-text">17:00</span>
+              <h3 class="text-[11px] uppercase tracking-[0.18em] font-semibold text-taupe mt-0.5">Svečana večera i slavlje</h3>
+              <p class="font-serif text-[16px] text-taupeSoft">Bavka Sky restoran</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 space-y-5 max-w-[380px] mx-auto">
+        <div class="reveal glass-gold rounded-[1.75rem] px-6 py-7 text-center">
+          <p class="text-[10px] uppercase tracking-[0.3em] font-medium gold-text-soft">CRKVENO VENČANJE · 14:00</p>
+          <h3 class="font-script text-[36px] leading-snug gold-text mt-1">Gradska crkva Sveta Trojica</h3>
+          <p class="font-serif text-[17px] text-taupe mt-0.5">Leskovac</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Crkva+Sveta+Trojica+Leskovac" target="_blank" rel="noopener noreferrer" class="gold-pill-btn mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[10px] uppercase tracking-[0.24em] font-semibold text-goldDeep">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+            <span>OTVORI MAPU</span>
+          </a>
+        </div>
+        <div class="reveal glass-gold rounded-[1.75rem] px-6 py-7 text-center">
+          <p class="text-[10px] uppercase tracking-[0.3em] font-medium gold-text-soft">PROSLAVA I GRAĐANSKO VENČANJE · 15:30</p>
+          <h3 class="font-script text-[38px] leading-snug gold-text mt-1">Bavka Sky restoran</h3>
+          <p class="font-serif text-[17px] text-taupe mt-0.5">Leskovac</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Bavka+Sky+Leskovac" target="_blank" rel="noopener noreferrer" class="gold-pill-btn mt-4 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[10px] uppercase tracking-[0.24em] font-semibold text-goldDeep">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" /></svg>
+            <span>OTVORI MAPU</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. POTVRDA DOLASKA ================= -->
+    <section id="rsvp-section" class="relative px-5 pt-10 pb-16">
+      <div class="reveal glass-gold rounded-[2rem] px-6 py-9 max-w-[380px] mx-auto">
+        <div class="text-center mb-7">
+          <h2 class="font-script text-[44px] leading-tight gold-text">Potvrda dolaska</h2>
+          <p class="font-serif italic text-[17px] text-taupe mt-1.5 leading-snug">
+            Molimo Vas da potvrdite svoj dolazak najkasnije do<br />
+            <span class="font-semibold text-goldDeep">20. februara 2027. godine.</span>
+          </p>
+        </div>
+
+        <form id="rsvp-form" class="space-y-4">
+          <div>
+            <label for="rsvp-name" class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">IME I PREZIME</label>
+            <input id="rsvp-name" type="text" required placeholder="Vaše ime i prezime" class="w-full px-4 py-3 rounded-xl bg-pearl/90 border border-gold/35 text-sm text-taupe placeholder:text-taupeSoft/55 focus:outline-none focus:border-goldDeep transition" />
+          </div>
+          <div>
+            <label for="rsvp-phone" class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">BROJ TELEFONA (OPCIONO)</label>
+            <input id="rsvp-phone" type="tel" placeholder="06x / xxx-xxxx" class="w-full px-4 py-3 rounded-xl bg-pearl/90 border border-gold/35 text-sm text-taupe placeholder:text-taupeSoft/55 focus:outline-none focus:border-goldDeep transition" />
+          </div>
+          <div>
+            <span class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">DA LI DOLAZITE</span>
+            <div class="grid grid-cols-1 gap-2.5">
+              <button type="button" id="btn-attend-yes" onclick="setAttendance(true)" class="py-3 px-4 rounded-full text-xs font-medium tracking-wide text-pearl gold-submit-btn">Sa radošću dolazim</button>
+              <button type="button" id="btn-attend-no" onclick="setAttendance(false)" class="py-3 px-4 rounded-full text-xs font-medium tracking-wide text-goldDeep gold-pill-btn">Nažalost nisam u mogućnosti</button>
+            </div>
+          </div>
+          <div id="guests-counters-wrap" class="grid grid-cols-2 gap-3 transition-opacity duration-300">
+            <div class="p-3 rounded-xl bg-pearl/85 border border-gold/30 text-center">
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-goldDeep font-medium mb-2">Broj odraslih</span>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="changeCount('adults', -1)" class="w-8 h-8 rounded-full gold-pill-btn text-goldDeep font-semibold flex items-center justify-center">−</button>
+                <span id="count-adults" class="font-serif text-xl font-semibold text-taupe w-6">2</span>
+                <button type="button" onclick="changeCount('adults', 1)" class="w-8 h-8 rounded-full gold-pill-btn text-goldDeep font-semibold flex items-center justify-center">+</button>
+              </div>
+            </div>
+            <div class="p-3 rounded-xl bg-pearl/85 border border-gold/30 text-center">
+              <span class="block text-[10px] uppercase tracking-[0.2em] text-goldDeep font-medium mb-2">Broj dece</span>
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="changeCount('children', -1)" class="w-8 h-8 rounded-full gold-pill-btn text-goldDeep font-semibold flex items-center justify-center">−</button>
+                <span id="count-children" class="font-serif text-xl font-semibold text-taupe w-6">0</span>
+                <button type="button" onclick="changeCount('children', 1)" class="w-8 h-8 rounded-full gold-pill-btn text-goldDeep font-semibold flex items-center justify-center">+</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label for="rsvp-note" class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">NAPOMENA / POSEBNE ŽELJE (OPCIONO)</label>
+            <textarea id="rsvp-note" rows="3" placeholder="Npr. posni ili vegetarijanski meni, alergije ili poruka mladencima..." class="w-full px-4 py-3 rounded-xl bg-pearl/90 border border-gold/35 text-sm text-taupe placeholder:text-taupeSoft/55 focus:outline-none focus:border-goldDeep transition"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 px-6 rounded-full text-pearl text-xs uppercase tracking-[0.28em] font-semibold gold-submit-btn mt-2">POŠALJI POTVRDU</button>
+        </form>
+
+        <div id="rsvp-success" class="hidden text-center py-4 space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-full bg-pearl border border-gold/60 flex items-center justify-center text-goldDeep shadow-md">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" /></svg>
+          </div>
+          <h3 class="font-script text-4xl gold-text">Hvala Vam od srca!</h3>
+          <p id="rsvp-success-msg" class="font-serif text-[17px] text-taupe leading-relaxed"></p>
+          <div class="pt-2">
+            <p class="text-[11px] text-taupeSoft mb-2.5">Prosledite potvrdu jednim klikom mladencima:</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a id="viber-share" href="#" class="py-2.5 px-3 rounded-xl bg-[#7360F2] text-white text-xs font-medium tracking-wide hover:opacity-90 transition">Viber</a>
+              <a id="whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#25D366] text-white text-xs font-medium tracking-wide hover:opacity-90 transition">WhatsApp</a>
+            </div>
+          </div>
+          <button type="button" onclick="resetRsvp()" class="text-[10px] uppercase tracking-[0.24em] text-goldDeep underline underline-offset-4 pt-2">Izmeni ili dodaj novu potvrdu</button>
+        </div>
+      </div>
+
+      <footer class="mt-10 text-center space-y-3 pb-14">
+        <div class="w-28 h-[1px] mx-auto bg-gradient-to-r from-transparent via-gold/55 to-transparent mb-4"></div>
+        <p class="font-serif text-base tracking-[0.26em] text-goldDeep font-semibold">E &amp; M · 07. 03. 2027.</p>
+        <div class="flex items-center justify-center gap-4 text-[11px] text-taupeSoft">
+          <button type="button" onclick="replayIntro()" class="hover:text-goldDeep underline underline-offset-4 transition">Ponovi uvod</button>
+          <span class="text-gold/50">·</span>
+          <button type="button" onclick="openAdminModal()" class="hover:text-goldDeep underline underline-offset-4 transition">Pregled potvrda / Excel izvoz</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+
+  <!-- ================= ADMIN MODAL ================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-taupe/45 backdrop-blur-sm p-4">
+    <div class="bg-pearl w-full max-w-lg rounded-3xl border border-gold/45 shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
+      <div class="px-5 py-4 bg-ivory border-b border-gold/25 flex items-center justify-between">
+        <div>
+          <p class="text-[9px] uppercase tracking-[0.28em] text-goldDeep font-semibold">Evidencija gostiju</p>
+          <h3 class="font-serif text-xl text-taupe font-semibold">Emilija &amp; Mladen</h3>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-pearl border border-gold/35 text-taupe flex items-center justify-center">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 px-5 py-3.5 bg-pearl border-b border-gold/20 text-center">
+        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
+          <div id="stat-total" class="font-serif text-2xl font-semibold text-goldDeep">0</div>
+          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Ukupno gostiju</div>
+        </div>
+        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
+          <div id="stat-yes" class="font-serif text-2xl font-semibold text-taupe">0</div>
+          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Potvrdili</div>
+        </div>
+        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
+          <div id="stat-no" class="font-serif text-2xl font-semibold text-taupeSoft">0</div>
+          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Sprečeni</div>
+        </div>
+      </div>
+      <div class="p-5 overflow-y-auto flex-1">
+        <div id="admin-empty" class="text-center py-6 text-xs text-taupeSoft">Trenutno nema sačuvanih potvrda na ovom uređaju.</div>
+        <div id="admin-list" class="space-y-2.5 hidden"></div>
+      </div>
+      <div class="px-5 py-3.5 bg-ivory border-t border-gold/25 flex items-center justify-between gap-2">
+        <button type="button" onclick="clearRsvps()" class="text-[11px] text-taupeSoft hover:text-goldDeep transition">Obriši lokalno</button>
+        <button type="button" onclick="downloadCsv()" class="px-4 py-2 rounded-full text-pearl text-[11px] uppercase tracking-wider font-medium gold-submit-btn">Preuzmi Excel (.csv)</button>
+      </div>
+    </div>
+  </div>
+    <script>
+    const R = Math.random;
+
+    /* ===== 1. MUZIKA: Dance Me to the End of Love.mp3 ===== */
+    const audioEl = document.getElementById('localAudio');
+    let musicMissing = false, isMusicPlaying = false, wasPlayingBeforeHide = false, hintTimer = null, fadeTimer = null;
+
+    audioEl.addEventListener('error', () => { musicMissing = true; });
+    audioEl.addEventListener('playing', () => { isMusicPlaying = true; syncSoundButton(); });
+    audioEl.addEventListener('pause', () => { isMusicPlaying = false; syncSoundButton(); });
+
+    function fadeInVolume() {
+      clearInterval(fadeTimer);
+      let v = 0;
+      audioEl.volume = 0;
+      fadeTimer = setInterval(() => {
+        v = Math.min(0.85, v + 0.05);
+        audioEl.volume = v;
+        if (v >= 0.85) clearInterval(fadeTimer);
+      }, 120);
+    }
+
+    // Poziva se direktno iz dodira (koverta ili dugme za muziku)
+    function startMusic() {
+      hideMusicHint();
+      fadeInVolume();
+      const p = audioEl.play();
+      if (p && p.catch) {
+        p.catch(() => showMusicHint(musicMissing ? 'Muzika trenutno nije dostupna' : 'Dodirnite za muziku ♪'));
+      }
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(() => {
+        if (!isMusicPlaying) showMusicHint(musicMissing ? 'Muzika trenutno nije dostupna' : 'Dodirnite za muziku ♪');
+      }, 3500);
+    }
+
+    function pauseMusic() { audioEl.pause(); }
+    function toggleMusic() { isMusicPlaying ? pauseMusic() : startMusic(); }
+
+    function showMusicHint(text) {
+      const h = document.getElementById('music-hint');
+      h.textContent = text;
+      h.classList.add('show');
+      document.getElementById('music-toggle-btn').classList.add('needs-tap');
+    }
+    function hideMusicHint() {
+      document.getElementById('music-hint').classList.remove('show');
+      document.getElementById('music-toggle-btn').classList.remove('needs-tap');
+    }
+
+    function syncSoundButton() {
+      const btn = document.getElementById('music-toggle-btn');
+      const on = document.getElementById('music-icon-playing');
+      const off = document.getElementById('music-icon-paused');
+      if (isMusicPlaying) {
+        hideMusicHint();
+        btn.classList.add('is-playing');
+        on.classList.remove('hidden'); on.classList.add('flex'); off.classList.add('hidden');
+      } else {
+        btn.classList.remove('is-playing');
+        on.classList.add('hidden'); on.classList.remove('flex'); off.classList.remove('hidden');
+      }
+    }
+
+    // Pauza kad gost izađe iz aplikacije, nastavak kad se vrati
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        wasPlayingBeforeHide = isMusicPlaying;
+        if (isMusicPlaying) pauseMusic();
+        stopFx();
+      } else {
+        if (wasPlayingBeforeHide) audioEl.play().catch(() => showMusicHint('Dodirnite za muziku ♪'));
+        if (hasOpened) startFx();
+      }
+    });
+
+    /* ===== 2. KOVERTA: krila sa talasastom ivicom ===== */
+    function scallopSeg(x0, y0, x1, y1, n, amp, dir) {
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const ax = x0 + (x1 - x0) * i / n, ay = y0 + (y1 - y0) * i / n;
+        const bx = x0 + (x1 - x0) * (i + 1) / n, by = y0 + (y1 - y0) * (i + 1) / n;
+        const mx = (ax + bx) / 2, my = (ay + by) / 2;
+        let nx = -(by - ay), ny = bx - ax;
+        const l = Math.hypot(nx, ny);
+        nx = nx / l * dir; ny = ny / l * dir;
+        s += ` Q${(mx + nx * amp * 2).toFixed(1)} ${(my + ny * amp * 2).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      }
+      return s;
+    }
+    function buildFlaps() {
+      const t = scallopSeg(360, 228, 180, 352, 9, 6, -1) + scallopSeg(180, 352, 0, 228, 9, 6, -1);
+      const topShape = `M0 -60 L360 -60 L360 228${t} Z`;
+      document.getElementById('flap-top-fill').setAttribute('d', topShape);
+      document.getElementById('flap-top-lace').setAttribute('d', topShape);
+      document.getElementById('flap-top-edge').setAttribute('d', `M360 228${t}`);
+      document.getElementById('flap-top-edge2').setAttribute('d', `M360 228${t}`);
+
+      const b = scallopSeg(360, 650, 180, 448, 10, 6, 1) + scallopSeg(180, 448, 0, 650, 10, 6, 1);
+      const botShape = `M0 840 L360 840 L360 650${b} Z`;
+      document.getElementById('flap-bottom-fill').setAttribute('d', botShape);
+      document.getElementById('flap-bottom-lace').setAttribute('d', botShape);
+      document.getElementById('flap-bottom-edge').setAttribute('d', `M360 650${b}`);
+      document.getElementById('flap-bottom-edge2').setAttribute('d', `M360 650${b}`);
+    }
+
+    /* ===== 3. ZLATNE ISKRICE (BOKEH) ===== */
+    const FX = { c: null, ctx: null, w: 0, h: 0, items: [], raf: 0, running: false };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function setupFx() {
+      FX.c = document.getElementById('fx-canvas');
+      FX.ctx = FX.c.getContext('2d');
+      resizeFx();
+      window.addEventListener('resize', resizeFx);
+      const n = window.innerWidth < 500 ? 34 : 50;
+      for (let i = 0; i < n; i++) {
+        FX.items.push({
+          x: R() * FX.w, y: R() * FX.h,
+          s: 1.2 + R() * 2.8,
+          vy: (R() - .5) * .35, vx: (R() - .5) * .25,
+          ph: R() * 6.28
+        });
+      }
+    }
+    function resizeFx() {
+      const d = Math.min(window.devicePixelRatio || 1, 2);
+      FX.w = window.innerWidth; FX.h = window.innerHeight;
+      FX.c.width = FX.w * d; FX.c.height = FX.h * d;
+      FX.c.style.width = FX.w + 'px'; FX.c.style.height = FX.h + 'px';
+      FX.ctx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function fxLoop() {
+      if (!FX.running) return;
+      const ctx = FX.ctx;
+      ctx.clearRect(0, 0, FX.w, FX.h);
+      for (const p of FX.items) {
+        p.ph += .015;
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.ph) * .15;
+        if (p.y > FX.h + 20) p.y = -20; if (p.y < -20) p.y = FX.h + 20;
+        if (p.x > FX.w + 20) p.x = -20; if (p.x < -20) p.x = FX.w + 20;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.globalAlpha = .25 + .75 * Math.abs(Math.sin(p.ph * 1.3));
+        const g = ctx.createRadialGradient(0, 0, 0, 0, 0, p.s * 3);
+        g.addColorStop(0, '#FFF6D8');
+        g.addColorStop(.35, 'rgba(226,186,100,.6)');
+        g.addColorStop(1, 'rgba(201,164,86,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, p.s * 3, 0, 6.283); ctx.fill();
+        ctx.restore();
+      }
+      FX.raf = requestAnimationFrame(fxLoop);
+    }
+    function startFx() {
+      if (reduceMotion || FX.running) return;
+      FX.running = true;
+      FX.c.classList.add('on');
+      fxLoop();
+    }
+    function stopFx() { FX.running = false; cancelAnimationFrame(FX.raf); }
+
+    /* ===== 4. OTVARANJE: svetlo iza čipke → krila se razmiču → slika ===== */
+    let hasOpened = false;
+    let openTimers = [];
+    const later = (fn, ms) => openTimers.push(setTimeout(fn, ms));
+
+    function openInvitation() {
+      if (hasOpened) return;
+      hasOpened = true;
+      startMusic(); // mora biti unutar dodira
+
+      const intro = document.getElementById('intro');
+      const hero = document.getElementById('hero-section');
+      const fx = document.getElementById('fx-canvas');
+
+      intro.classList.add('opening');                                   // zlatno svetlo iza čipke
+      later(() => intro.classList.add('parting'), 1400);                // krila se razmiču, zraci, bljesak
+      later(() => { fx.classList.remove('low'); startFx(); }, 1800);    // zlatne iskrice
+      later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, 2300);
+      later(() => intro.classList.add('is-gone'), 2500);                // pretapanje u sliku
+      later(() => fx.classList.add('low'), 4000);
+    }
+
+    function replayIntro() {
+      openTimers.forEach(clearTimeout);
+      openTimers = [];
+      hasOpened = false;
+      window.scrollTo({ top: 0 });
+      const intro = document.getElementById('intro');
+      const hero = document.getElementById('hero-section');
+      intro.classList.add('no-trans');
+      intro.classList.remove('opening', 'parting');
+      hero.classList.remove('hero-active');
+      document.getElementById('fx-canvas').classList.add('low');
+      void intro.offsetWidth;
+      intro.classList.remove('no-trans');
+      intro.classList.remove('is-gone');
+      document.body.classList.add('locked');
+    }
+
+    /* ===== 5. DUBINA PRI SKROLOVANJU ===== */
+    const heroPlx = document.getElementById('hero-plx');
+    const heroText = document.getElementById('hero-text');
+    let plxTick = false;
+    window.addEventListener('scroll', () => {
+      if (plxTick) return;
+      plxTick = true;
+      requestAnimationFrame(() => {
+        const y = Math.min(window.scrollY, window.innerHeight * 1.2);
+        heroPlx.style.transform = `translateY(${(y * .3).toFixed(1)}px)`;
+        heroText.style.transform = `translateY(${(y * .15).toFixed(1)}px)`;
+        plxTick = false;
+      });
+    }, { passive: true });
+
+    /* ===== 6. ODBROJAVANJE ===== */
+    const targetMs = new Date('2027-03-07T14:00:00+01:00').getTime();
+    const cdPrev = {};
+    function setCd(id, val) {
+      if (cdPrev[id] === val) return;
+      cdPrev[id] = val;
+      const el = document.getElementById(id);
+      el.textContent = val;
+      el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick');
+    }
+    function tickCountdown() {
+      const diff = targetMs - Date.now();
+      if (diff <= 0) return;
+      setCd('cd-days', String(Math.floor(diff / 86400000)));
+      setCd('cd-hours', String(Math.floor((diff / 3600000) % 24)).padStart(2, '0'));
+      setCd('cd-minutes', String(Math.floor((diff / 60000) % 60)).padStart(2, '0'));
+      setCd('cd-seconds', String(Math.floor((diff / 1000) % 60)).padStart(2, '0'));
+    }
+
+    /* ===== 7. POJAVLJIVANJE SEKCIJA ===== */
+    function initReveals() {
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-visible');
+              if (e.target.id === 'march-calendar') e.target.classList.add('calendar-visible');
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15 });
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => { el.classList.add('is-visible'); if (el.id === 'march-calendar') el.classList.add('calendar-visible'); });
+      }
+    }
+
+    /* ===== 8. .ICS KALENDAR ===== */
+    function downloadIcs() {
+      const ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Emilija i Mladen//Vencanje//SR',
+        'BEGIN:VEVENT',
+        'UID:emilija-mladen-20270307@leskovac',
+        'DTSTAMP:20261206T000000Z',
+        'DTSTART:20270307T130000Z',
+        'DTEND:20270308T010000Z',
+        'SUMMARY:Venčanje — Emilija & Mladen',
+        'DESCRIPTION:14:00 Crkveno venčanje (Gradska crkva Sveta Trojica, Leskovac)\\n15:30 Okupljanje gostiju (Bavka Sky restoran)\\n16:30 Građansko venčanje u restoranu\\n17:00 Svečana večera i slavlje',
+        'LOCATION:Gradska crkva Sveta Trojica / Bavka Sky restoran, Leskovac',
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Vencanje_Emilija_i_Mladen_07_03_2027.ics';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    /* ===== 9. KONFETE ===== */
+    function launchGoldConfetti() {
+      const colors = ['#C9A456', '#EAD29B', '#F7E7BD', '#B38732', '#FFFFFF'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'gold-confetti-piece';
+        const size = 6 + R() * 6;
+        piece.style.width = `${size}px`;
+        piece.style.height = `${size * 0.55}px`;
+        piece.style.left = `${R() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + R() * 1.6}s`;
+        piece.style.animationDelay = `${R() * 0.35}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4200);
+      }
+    }
+
+    /* ===== 10. POTVRDA DOLASKA ===== */
+    const STORE_KEY = 'emilija_mladen_rsvp_v6_2027';
+    let attending = true, adultsCount = 2, childrenCount = 0;
+
+    function setAttendance(yes) {
+      attending = yes;
+      const active = 'py-3 px-4 rounded-full text-xs font-medium tracking-wide text-pearl gold-submit-btn';
+      const idle = 'py-3 px-4 rounded-full text-xs font-medium tracking-wide text-goldDeep gold-pill-btn';
+      document.getElementById('btn-attend-yes').className = yes ? active : idle;
+      document.getElementById('btn-attend-no').className = yes ? idle : active;
+      const wrap = document.getElementById('guests-counters-wrap');
+      wrap.classList.toggle('opacity-40', !yes);
+      wrap.classList.toggle('pointer-events-none', !yes);
+    }
+
+    function changeCount(type, delta) {
+      if (type === 'adults') {
+        adultsCount = Math.max(1, Math.min(12, adultsCount + delta));
+        document.getElementById('count-adults').textContent = adultsCount;
+      } else {
+        childrenCount = Math.max(0, Math.min(10, childrenCount + delta));
+        document.getElementById('count-children').textContent = childrenCount;
+      }
+    }
+
+    function readRsvps() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; } }
+    function writeRsvps(arr) { try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {} }
+
+    document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('rsvp-name').value.trim();
+      const phone = document.getElementById('rsvp-phone').value.trim();
+      const note = document.getElementById('rsvp-note').value.trim();
+      if (!name) return;
+
+      const list = readRsvps();
+      list.push({
+        id: Date.now(), name, phone, attending,
+        adults: attending ? adultsCount : 0,
+        children: attending ? childrenCount : 0,
+        note, time: new Date().toLocaleString('sr-RS')
+      });
+      writeRsvps(list);
+
+      document.getElementById('rsvp-form').classList.add('hidden');
+      document.getElementById('rsvp-success').classList.remove('hidden');
+      if (attending) launchGoldConfetti();
+
+      const msgEl = document.getElementById('rsvp-success-msg');
+      if (attending) {
+        const total = adultsCount + childrenCount;
+        msgEl.textContent = `Dragi ${name}, Vaša potvrda (${adultsCount} odraslih${childrenCount ? `, ${childrenCount} dece` : ''}, ukupno ${total}) je zabeležena. Radujemo se zajedničkom slavlju 7. marta 2027!`;
+      } else {
+        msgEl.textContent = `Dragi ${name}, hvala Vam na javljanju. Žao nam je što nećete biti sa nama, ali ste u našim mislima.`;
+      }
+
+      const shareText = attending
+        ? `Potvrda dolaska — Emilija & Mladen (07.03.2027):\nIme: ${name}${phone ? `\nTelefon: ${phone}` : ''}\nStatus: Sa radošću dolazim\nOdrasli: ${adultsCount}\nDeca: ${childrenCount}${note ? `\nNapomena: ${note}` : ''}`
+        : `Odgovor na pozivnicu — Emilija & Mladen (07.03.2027):\nIme: ${name}${phone ? `\nTelefon: ${phone}` : ''}\nStatus: Nažalost nisam u mogućnosti${note ? `\nPoruka: ${note}` : ''}`;
+      const enc = encodeURIComponent(shareText);
+      document.getElementById('viber-share').href = `viber://forward?text=${enc}`;
+      document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${enc}`;
+    });
+
+    function resetRsvp() {
+      document.getElementById('rsvp-form').reset();
+      adultsCount = 2; childrenCount = 0;
+      document.getElementById('count-adults').textContent = adultsCount;
+      document.getElementById('count-children').textContent = childrenCount;
+      setAttendance(true);
+      document.getElementById('rsvp-success').classList.add('hidden');
+      document.getElementById('rsvp-form').classList.remove('hidden');
+    }
+
+    function openAdminModal() {
+      renderAdmin();
+      const m = document.getElementById('admin-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeAdminModal() {
+      const m = document.getElementById('admin-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    function renderAdmin() {
+      const list = readRsvps();
+      let totalGuests = 0, yesCount = 0, noCount = 0;
+      list.forEach((it) => {
+        if (it.attending) { yesCount += 1; totalGuests += (it.adults || 0) + (it.children || 0); }
+        else noCount += 1;
+      });
+      document.getElementById('stat-total').textContent = totalGuests;
+      document.getElementById('stat-yes').textContent = yesCount;
+      document.getElementById('stat-no').textContent = noCount;
+
+      const empty = document.getElementById('admin-empty');
+      const wrap = document.getElementById('admin-list');
+      if (!list.length) { empty.classList.remove('hidden'); wrap.classList.add('hidden'); return; }
+      empty.classList.add('hidden'); wrap.classList.remove('hidden');
+      wrap.innerHTML = list.map((it) => `
+        <div class="p-3 rounded-2xl bg-ivory border border-gold/25 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-semibold text-taupe">${esc(it.name)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${it.attending ? 'bg-gold/20 text-goldDeep' : 'bg-taupe/10 text-taupeSoft'}">
+              ${it.attending ? `Dolazi (${it.adults} odr. / ${it.children} dece)` : 'Sprečen/a'}
+            </span>
+          </div>
+          ${it.phone ? `<p class="text-[11px] text-taupeSoft mt-0.5">Tel: ${esc(it.phone)}</p>` : ''}
+          ${it.note ? `<p class="text-[11px] text-taupe italic mt-1">„${esc(it.note)}”</p>` : ''}
+          <p class="text-[10px] text-taupeSoft mt-1">${esc(it.time)}</p>
+        </div>`).join('');
+    }
+
+    function downloadCsv() {
+      const list = readRsvps();
+      const head = ['Ime i prezime', 'Telefon', 'Status', 'Odrasli', 'Deca', 'Ukupno', 'Napomena', 'Vreme'];
+      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const rows = list.map((it) => [
+        q(it.name), q(it.phone),
+        q(it.attending ? 'Sa radošću dolazim' : 'Nažalost nisam u mogućnosti'),
+        q(it.adults), q(it.children), q((it.adults || 0) + (it.children || 0)),
+        q(it.note), q(it.time)
+      ]);
+      const csv = '\uFEFF' + [head.join(';'), ...rows.map((r) => r.join(';'))].join('\n');
+      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Potvrde_Emilija_i_Mladen_07_03_2027.csv';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function clearRsvps() { localStorage.removeItem(STORE_KEY); renderAdmin(); }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    /* ===== POKRETANJE ===== */
+    buildFlaps();
+    setupFx();
+
+    window.addEventListener('load', () => {
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+      initReveals();
+    });
+  </script>
+</body>
+</html>
