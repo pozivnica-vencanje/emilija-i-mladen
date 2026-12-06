@@ -360,16 +360,23 @@
     /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
     .text-taupeSoft { color: #5A4A3A !important; }
 
-    /* Datum u hero delu: skoro crn, bez belog ispod */
-      .hero-stagger-4 .font-serif {
+        /* Datum u hero delu: veći, beo, sa jačom senkom */
+    .hero-stagger-4 .font-serif {
       color: #FFFFFF !important;
+      font-size: min(7.2vw, 30px) !important;
       font-weight: 700;
-      text-shadow: 0 1px 2px rgba(40,25,10,.75), 0 0 8px rgba(40,25,10,.45);
+      letter-spacing: .2em !important;
+      text-shadow: 0 2px 3px rgba(30,18,8,.85), 0 0 12px rgba(30,18,8,.6), 0 0 24px rgba(30,18,8,.35);
     }
-    .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #FFFFFF) !important; height: 1.5px; filter: drop-shadow(0 1px 1px rgba(40,25,10,.6)); }
-    .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #FFFFFF) !important; height: 1.5px; filter: drop-shadow(0 1px 1px rgba(40,25,10,.6)); }
-    .hero-stagger-4 svg path { stroke: #FFFFFF; }
-    .hero-stagger-4 svg { filter: drop-shadow(0 1px 1px rgba(40,25,10,.6)); }
+    .hero-stagger-4 .bg-gradient-to-r,
+    .hero-stagger-4 .bg-gradient-to-l {
+      width: 34px !important; height: 2px;
+      filter: drop-shadow(0 1px 2px rgba(30,18,8,.8));
+    }
+    .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #FFFFFF) !important; }
+    .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #FFFFFF) !important; }
+    .hero-stagger-4 svg { width: 20px; height: 26px; filter: drop-shadow(0 1px 2px rgba(30,18,8,.8)); }
+    .hero-stagger-4 svg path { stroke: #FFFFFF; stroke-width: 1.8; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
