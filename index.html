@@ -698,7 +698,7 @@
           <h3 class="font-script text-4xl gold-text">Hvala Vam od srca!</h3>
           <p id="rsvp-success-msg" class="font-serif text-[17px] text-taupe leading-relaxed"></p>
           <div class="pt-2">
-            <p class="text-[11px] text-taupeSoft mb-2.5">Prosledite potvrdu jednim klikom mladencima:</p>
+              <p class="text-[11px] text-taupeSoft mb-2.5 leading-relaxed">Vaša potvrda je već zabeležena. Ako želite, možete nam poslati i poruku na Viber ili WhatsApp:</p>
             <div class="grid grid-cols-2 gap-2.5">
               <a id="viber-share" href="#" class="py-2.5 px-3 rounded-xl bg-[#7360F2] text-white text-xs font-medium tracking-wide hover:opacity-90 transition">Viber</a>
               <a id="whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-xl bg-[#25D366] text-white text-xs font-medium tracking-wide hover:opacity-90 transition">WhatsApp</a>
@@ -1257,21 +1257,21 @@
       }
     }
 
-    function showRsvpSuccess(name, note, adults, children, total) {
+        function showRsvpSuccess(name, note, adults, children, total) {
       document.getElementById('rsvp-form').classList.add('hidden');
       document.getElementById('rsvp-success').classList.remove('hidden');
       if (attending) launchGoldConfetti();
 
       const msgEl = document.getElementById('rsvp-success-msg');
       if (attending) {
-        msgEl.textContent = `Dragi ${name}, Vaša potvrda (${adults} odraslih${children ? `, ${children} dece` : ''}, ukupno ${total}) je uspešno zabeležena. Radujemo se zajedničkom slavlju 7. marta 2027!`;
+        msgEl.textContent = `Dragi ${name}, Vaša potvrda je uspešno upisana (${adults} odraslih${children ? `, ${children} dece` : ''}, ukupno ${total}). Radujemo se zajedničkom slavlju 7. marta 2027!`;
       } else {
-        msgEl.textContent = `Dragi ${name}, hvala Vam na javljanju. Žao nam je što nećete biti sa nama, ali ste u našim mislima.`;
+        msgEl.textContent = `Dragi ${name}, Vaš odgovor je uspešno upisan. Hvala Vam na javljanju, žao nam je što nećete biti sa nama, ali ste u našim mislima.`;
       }
 
       const shareText = attending
-        ? `Potvrda dolaska — Emilija & Mladen (07.03.2027):\nIme: ${name}\nStatus: Sa radošću dolazim\nOdrasli: ${adults}\nDeca: ${children}${note ? `\nNapomena: ${note}` : ''}`
-        : `Odgovor na pozivnicu — Emilija & Mladen (07.03.2027):\nIme: ${name}\nStatus: Nažalost nisam u mogućnosti${note ? `\nPoruka: ${note}` : ''}`;
+        ? `Potvrda dolaska za venčanje Emilije i Mladena (07.03.2027.)\nIme: ${name}\nDolazim sa radošću\nOdraslih: ${adults}\nDece: ${children}${note ? `\nNapomena: ${note}` : ''}`
+        : `Odgovor na pozivnicu za venčanje Emilije i Mladena (07.03.2027.)\nIme: ${name}\nNažalost nisam u mogućnosti da dođem${note ? `\nPoruka: ${note}` : ''}`;
       const enc = encodeURIComponent(shareText);
       document.getElementById('viber-share').href = `viber://forward?text=${enc}`;
       document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${enc}`;
