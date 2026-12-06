@@ -152,28 +152,59 @@
     @keyframes hintPulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
 
     .intro-rays {
-      position: absolute; left: 50%; top: 50%; width: 180vmax; height: 180vmax; pointer-events: none;
-      transform: translate(-50%, -50%) scale(.3) rotate(0deg); opacity: 0;
-      background: repeating-conic-gradient(from 0deg, rgba(255,246,214,.75) 0deg 5deg, rgba(234,210,155,.08) 5deg 16deg, rgba(255,255,255,0) 16deg 24deg);
-      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 25%, transparent 55%);
-      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.5) 25%, transparent 55%);
-      transition: transform 2s cubic-bezier(.16,1,.3,1), opacity .9s ease;
+      position: absolute; left: 50%; top: 50%; width: 190vmax; height: 190vmax; pointer-events: none;
+      transform: translate(-50%, -50%) scale(.35) rotate(0deg); opacity: 0;
+      background: conic-gradient(from 0deg,
+        rgba(255,251,240,0) 0deg, rgba(255,248,230,.55) 6deg, rgba(255,251,240,0) 14deg,
+        rgba(255,251,240,0) 30deg, rgba(255,246,222,.35) 34deg, rgba(255,251,240,0) 40deg,
+        rgba(255,251,240,0) 62deg, rgba(255,248,230,.6) 70deg, rgba(255,251,240,0) 82deg,
+        rgba(255,251,240,0) 104deg, rgba(255,246,222,.3) 108deg, rgba(255,251,240,0) 113deg,
+        rgba(255,251,240,0) 140deg, rgba(255,248,230,.5) 149deg, rgba(255,251,240,0) 160deg,
+        rgba(255,251,240,0) 186deg, rgba(255,246,222,.4) 191deg, rgba(255,251,240,0) 198deg,
+        rgba(255,251,240,0) 222deg, rgba(255,248,230,.6) 231deg, rgba(255,251,240,0) 244deg,
+        rgba(255,251,240,0) 268deg, rgba(255,246,222,.3) 272deg, rgba(255,251,240,0) 277deg,
+        rgba(255,251,240,0) 300deg, rgba(255,248,230,.5) 309deg, rgba(255,251,240,0) 320deg,
+        rgba(255,251,240,0) 340deg, rgba(255,246,222,.35) 346deg, rgba(255,251,240,0) 352deg);
+      -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 22%, transparent 52%);
+      mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.55) 22%, transparent 52%);
+      filter: blur(7px);
+      transition: transform 2.6s cubic-bezier(.16,1,.3,1), opacity 1s ease;
     }
-    #intro.parting .intro-rays { opacity: 1; transform: translate(-50%, -50%) scale(1.1) rotate(35deg); }
+    .intro-rays-2 { transform: translate(-50%, -50%) scale(.3) rotate(40deg); filter: blur(12px); }
+    #intro.parting .intro-rays { opacity: .9; transform: translate(-50%, -50%) scale(1.15) rotate(22deg); }
+    #intro.parting .intro-rays-2 { opacity: .6; transform: translate(-50%, -50%) scale(1.3) rotate(14deg); }
+
+    .intro-bloom {
+      position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; border-radius: 50%;
+      transform: translate(-50%, -50%) scale(.2); opacity: 0; pointer-events: none;
+      background: radial-gradient(circle, #FFFFFF 0%, rgba(255,250,236,.95) 25%, rgba(250,232,190,.5) 55%, rgba(240,214,160,0) 75%);
+      transition: transform 2.2s cubic-bezier(.2,1,.3,1), opacity .8s ease;
+    }
+    #intro.parting .intro-bloom { opacity: 1; transform: translate(-50%, -50%) scale(7); }
+
+    .intro-sheen {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.55) 50%, rgba(255,255,255,0) 60%);
+      transform: translateX(-120%);
+      animation: introSheen 5s ease-in-out 1s infinite;
+      transition: opacity .5s ease;
+    }
+    @keyframes introSheen { 0% { transform: translateX(-120%); } 45%, 100% { transform: translateX(120%); } }
+    #intro.opening .intro-sheen { opacity: 0; }
 
     .intro-flash {
       position: absolute; inset: 0; pointer-events: none; opacity: 0;
       background: radial-gradient(circle at 50% 50%, #FFFFFF 0%, #FFF8E8 45%, #F8EBD0 100%);
       transition: opacity 1s ease;
     }
-    #intro.parting .intro-flash { opacity: 1; transition-delay: .7s; }
+    #intro.parting .intro-flash { opacity: 1; transition-delay: 1s; }
 
     /* ============ 2. HERO — TEKST GORE, SLIKA ISPOD ============ */
     .hero-camera {
       position: relative; width: 100%; min-height: 100svh; overflow: hidden;
       background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 38%, #EEDFC8 100%);
     }
-        .hero-img-area {
+    .hero-img-area {
       position: absolute; left: 0; right: 0; top: 9%; bottom: 0; overflow: hidden;
       -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
       mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
@@ -213,9 +244,9 @@
     }
 
     /* Veliki tekst */
-        .hero-names {
+    .hero-names {
       display: flex; flex-direction: row; flex-wrap: nowrap;
-      align-items: baseline; justify-content: center; gap: .18em;
+      align-items: baseline; justify-content: center; gap: .32em;
       white-space: nowrap;
       filter: drop-shadow(0 1px 8px rgba(255,255,255,.9));
     }
@@ -254,7 +285,11 @@
       border: 1px solid rgba(201,164,86,.44);
       box-shadow: 0 20px 48px rgba(143,103,30,.08), inset 0 0 32px rgba(234,210,155,.16);
     }
-    .heart-draw-path { stroke-dasharray: 165; stroke-dashoffset: 165; transition: stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .25s; }
+    .calendar-nums {
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
+    }
+    .heart-draw-path { stroke-dasharray: 185; stroke-dashoffset: 185; transition: stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .25s; }
     .calendar-visible .heart-draw-path { stroke-dashoffset: 0; }
 
     @keyframes confettiFall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(540deg); opacity: 0; } }
@@ -272,6 +307,7 @@
     #fx-canvas { position: fixed; inset: 0; z-index: 82; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
     #fx-canvas.on { opacity: 1; }
     #fx-canvas.low { z-index: 40; }
+    #fx-canvas.on.low { opacity: .55; }
 
     .floating-sound-btn { position: fixed; bottom: 18px; right: 16px; z-index: 60; }
     .floating-loc-btn { position: fixed; bottom: 18px; left: 16px; z-index: 60; }
@@ -299,13 +335,13 @@
     @keyframes soundWave { 0%,100% { height: 4px; } 50% { height: 15px; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-active .hero-kb, .hero-active .hero-sun, .med-ring { animation: none !important; }
+      .hero-active .hero-kb, .hero-active .hero-sun, .med-ring, .intro-sheen { animation: none !important; }
     }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
 
-   <audio id="localAudio" src="Dance%20Me%20to%20the%20End%20of%20Love.mp3" loop preload="auto" playsinline></audio>
+  <audio id="localAudio" src="Dance%20Me%20to%20the%20End%20of%20Love.mp3" loop preload="auto" playsinline></audio>
   <div id="yt-hidden-host" aria-hidden="true"><div id="yt-player"></div></div>
 
   <canvas id="fx-canvas" class="low" aria-hidden="true"></canvas>
@@ -321,9 +357,9 @@
         </linearGradient>
         <radialGradient id="introGlowGrad">
           <stop offset="0" stop-color="#FFFFFF" />
-          <stop offset=".25" stop-color="#FFF1C9" />
-          <stop offset=".55" stop-color="#EFCB7E" stop-opacity=".75" />
-          <stop offset="1" stop-color="#D9A54A" stop-opacity="0" />
+          <stop offset=".3" stop-color="#FFF8EA" />
+          <stop offset=".62" stop-color="#F2DBA8" stop-opacity=".55" />
+          <stop offset="1" stop-color="#E2BC72" stop-opacity="0" />
         </radialGradient>
         <radialGradient id="introVignette" cx=".5" cy=".5" r=".75">
           <stop offset=".55" stop-color="#B8913E" stop-opacity="0" />
@@ -357,7 +393,7 @@
           <path d="M0 0 H11" stroke="#C9A456" stroke-width=".3" />
         </g>
         <g id="laceTile">
-          <g fill="none" stroke="#CDB27A" stroke-width=".8" stroke-opacity=".8">
+          <g fill="none" stroke="#CDB27A" stroke-width=".6" stroke-opacity=".4">
             <path d="M0 48 C16 34, 32 62, 48 48 C64 34, 80 62, 96 48" />
             <path d="M48 0 C34 16, 62 32, 48 48 C34 64, 62 80, 48 96" />
           </g>
@@ -370,15 +406,15 @@
           <use href="#laceLeaf" transform="translate(78 54) rotate(150)" />
           <use href="#laceLeaf" transform="translate(54 18) rotate(-110)" />
           <use href="#laceLeaf" transform="translate(42 78) rotate(70)" />
-          <g fill="#C9A456" fill-opacity=".6">
+          <g fill="#C9A456" fill-opacity=".3">
             <circle cx="24" cy="24" r="1.2" /><circle cx="72" cy="24" r="1.2" />
             <circle cx="24" cy="72" r="1.2" /><circle cx="72" cy="72" r="1.2" />
           </g>
         </g>
-        <pattern id="lace" width="96" height="96" patternUnits="userSpaceOnUse">
+        <pattern id="lace" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(28) scale(.78)">
           <use href="#laceTile" />
         </pattern>
-        <pattern id="lace2" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="translate(30 22) scale(1.15)">
+        <pattern id="lace2" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-24) translate(30 22) scale(.9)">
           <use href="#laceTile" />
         </pattern>
         <filter id="flapShadow" x="-10%" y="-15%" width="120%" height="140%">
@@ -389,7 +425,7 @@
       <rect width="360" height="780" fill="url(#ivoryBg)" />
       <circle id="intro-glow" cx="180" cy="400" r="250" fill="url(#introGlowGrad)" />
       <rect id="tulle-bg" width="360" height="780" fill="url(#tulle)" />
-      <rect id="lace-bg" width="360" height="780" fill="url(#lace)" opacity=".9" />
+      <rect id="lace-bg" width="360" height="780" fill="url(#lace)" opacity=".72" />
 
       <g id="flap-top" filter="url(#flapShadow)">
         <path id="flap-top-fill" class="flap-fill" fill="#FFFDF8" fill-opacity=".82" />
@@ -414,14 +450,17 @@
         </g>
         <circle cx="180" cy="400" r="60" fill="#FFFDF8" fill-opacity=".94" stroke="url(#goldGrad)" stroke-width="1.6" />
         <circle cx="180" cy="400" r="53" fill="none" stroke="#C9A456" stroke-opacity=".7" stroke-width=".6" stroke-dasharray="1.5 2.5" />
-        <text x="180" y="413" text-anchor="middle" font-family="Great Vibes, cursive" font-size="38" fill="url(#goldGrad)">E &amp; M</text>
+        <text x="180" y="411" text-anchor="middle" font-family="Great Vibes, cursive" font-size="31" fill="url(#goldGrad)">E &amp; M</text>
       </g>
 
       <rect width="360" height="780" fill="url(#introVignette)" />
     </svg>
 
     <p class="intro-cta">DODIRNITE DA OTVORITE</p>
+    <div class="intro-sheen" aria-hidden="true"></div>
     <div class="intro-rays" aria-hidden="true"></div>
+    <div class="intro-rays intro-rays-2" aria-hidden="true"></div>
+    <div class="intro-bloom" aria-hidden="true"></div>
     <div class="intro-flash" aria-hidden="true"></div>
   </div>
 
@@ -567,13 +606,13 @@
         <div class="grid grid-cols-7 gap-1 text-[10px] uppercase tracking-wider text-goldDeep/85 font-medium mb-2">
           <span>Pon</span><span>Uto</span><span>Sre</span><span>Čet</span><span>Pet</span><span>Sub</span><span>Ned</span>
         </div>
-        <div class="grid grid-cols-7 gap-y-2.5 text-sm font-serif text-taupe items-center">
+        <div class="calendar-nums grid grid-cols-7 gap-y-2.5 text-[15px] font-serif text-taupe items-center">
           <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
-          <span class="relative inline-flex items-center justify-center w-9 h-9 mx-auto font-semibold text-wine">
-            <svg class="absolute inset-0 w-9 h-9 pointer-events-none" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-              <path class="heart-draw-path" d="M22 36 C12 29, 6 22, 6 15 C6 9.5, 10.5 6, 15.5 6 C18.8 6, 21 7.8, 22 10.2 C23 7.8, 25.2 6, 28.5 6 C33.5 6, 38 9.5, 38 15 C38 22, 32 29, 22 36 Z" stroke="#C9A456" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+          <span class="relative inline-flex items-center justify-center w-11 h-11 mx-auto font-semibold text-wine">
+            <svg class="absolute inset-0 w-11 h-11 pointer-events-none" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path class="heart-draw-path" d="M22 38.5 C11 31, 4.5 23.5, 4.5 15.5 C4.5 9.5, 9.2 5.5, 14.8 5.5 C18.4 5.5, 20.8 7.5, 22 10.2 C23.2 7.5, 25.6 5.5, 29.2 5.5 C34.8 5.5, 39.5 9.5, 39.5 15.5 C39.5 23.5, 33 31, 22 38.5 Z" fill="rgba(234,210,155,0.16)" stroke="#C9A456" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <span class="relative z-10 text-base">7</span>
+            <span class="relative z-10 text-[16px] leading-none -translate-y-[2.5px]">7</span>
           </span>
           <span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
           <span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span>
@@ -683,10 +722,6 @@
             <input id="rsvp-name" type="text" required placeholder="Vaše ime i prezime" class="w-full px-4 py-3 rounded-xl bg-pearl/90 border border-gold/35 text-sm text-taupe placeholder:text-taupeSoft/55 focus:outline-none focus:border-goldDeep transition" />
           </div>
           <div>
-            <label for="rsvp-phone" class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">BROJ TELEFONA (OPCIONO)</label>
-            <input id="rsvp-phone" type="tel" placeholder="06x / xxx-xxxx" class="w-full px-4 py-3 rounded-xl bg-pearl/90 border border-gold/35 text-sm text-taupe placeholder:text-taupeSoft/55 focus:outline-none focus:border-goldDeep transition" />
-          </div>
-          <div>
             <span class="block text-[10px] uppercase tracking-[0.24em] text-goldDeep font-medium mb-1.5">DA LI DOLAZITE</span>
             <div class="grid grid-cols-1 gap-2.5">
               <button type="button" id="btn-attend-yes" onclick="setAttendance(true)" class="py-3 px-4 rounded-full text-xs font-medium tracking-wide text-pearl gold-submit-btn">Sa radošću dolazim</button>
@@ -738,50 +773,14 @@
       <footer class="mt-10 text-center space-y-3 pb-14">
         <div class="w-28 h-[1px] mx-auto bg-gradient-to-r from-transparent via-gold/55 to-transparent mb-4"></div>
         <p class="font-serif text-base tracking-[0.26em] text-goldDeep font-semibold">E &amp; M · 07. 03. 2027.</p>
-        <div class="flex items-center justify-center gap-4 text-[11px] text-taupeSoft">
+        <div class="flex items-center justify-center text-[11px] text-taupeSoft">
           <button type="button" onclick="replayIntro()" class="hover:text-goldDeep underline underline-offset-4 transition">Ponovi uvod</button>
-          <span class="text-gold/50">·</span>
-          <button type="button" onclick="openAdminModal()" class="hover:text-goldDeep underline underline-offset-4 transition">Pregled potvrda / Excel izvoz</button>
         </div>
       </footer>
     </section>
   </div>
 
-  <!-- ================= ADMIN MODAL ================= -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-taupe/45 backdrop-blur-sm p-4">
-    <div class="bg-pearl w-full max-w-lg rounded-3xl border border-gold/45 shadow-2xl overflow-hidden flex flex-col max-h-[86vh]">
-      <div class="px-5 py-4 bg-ivory border-b border-gold/25 flex items-center justify-between">
-        <div>
-          <p class="text-[9px] uppercase tracking-[0.28em] text-goldDeep font-semibold">Evidencija gostiju</p>
-          <h3 class="font-serif text-xl text-taupe font-semibold">Emilija &amp; Mladen</h3>
-        </div>
-        <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-pearl border border-gold/35 text-taupe flex items-center justify-center">✕</button>
-      </div>
-      <div class="grid grid-cols-3 gap-2 px-5 py-3.5 bg-pearl border-b border-gold/20 text-center">
-        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
-          <div id="stat-total" class="font-serif text-2xl font-semibold text-goldDeep">0</div>
-          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Ukupno gostiju</div>
-        </div>
-        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
-          <div id="stat-yes" class="font-serif text-2xl font-semibold text-taupe">0</div>
-          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Potvrdili</div>
-        </div>
-        <div class="p-2 rounded-xl bg-ivory border border-gold/20">
-          <div id="stat-no" class="font-serif text-2xl font-semibold text-taupeSoft">0</div>
-          <div class="text-[9px] uppercase tracking-wider text-taupeSoft">Sprečeni</div>
-        </div>
-      </div>
-      <div class="p-5 overflow-y-auto flex-1">
-        <div id="admin-empty" class="text-center py-6 text-xs text-taupeSoft">Trenutno nema sačuvanih potvrda na ovom uređaju.</div>
-        <div id="admin-list" class="space-y-2.5 hidden"></div>
-      </div>
-      <div class="px-5 py-3.5 bg-ivory border-t border-gold/25 flex items-center justify-between gap-2">
-        <button type="button" onclick="clearRsvps()" class="text-[11px] text-taupeSoft hover:text-goldDeep transition">Obriši lokalno</button>
-        <button type="button" onclick="downloadCsv()" class="px-4 py-2 rounded-full text-pearl text-[11px] uppercase tracking-wider font-medium gold-submit-btn">Preuzmi Excel (.csv)</button>
-      </div>
-    </div>
-  </div>
-    <script>
+  <script>
     const R = Math.random;
 
     /* ===== 1. MUZIKA: Dance Me to the End of Love.mp3 ===== */
@@ -961,8 +960,8 @@
       intro.classList.add('opening');                                   // zlatno svetlo iza čipke
       later(() => intro.classList.add('parting'), 1400);                // krila se razmiču, zraci, bljesak
       later(() => { fx.classList.remove('low'); startFx(); }, 1800);    // zlatne iskrice
-      later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, 2300);
-      later(() => intro.classList.add('is-gone'), 2500);                // pretapanje u sliku
+      later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, 2700);
+      later(() => intro.classList.add('is-gone'), 2900);                // pretapanje u sliku
       later(() => fx.classList.add('low'), 4000);
     }
 
@@ -1076,7 +1075,6 @@
     }
 
     /* ===== 10. POTVRDA DOLASKA ===== */
-    const STORE_KEY = 'emilija_mladen_rsvp_v6_2027';
     let attending = true, adultsCount = 2, childrenCount = 0;
 
     function setAttendance(yes) {
@@ -1100,24 +1098,11 @@
       }
     }
 
-    function readRsvps() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch { return []; } }
-    function writeRsvps(arr) { try { localStorage.setItem(STORE_KEY, JSON.stringify(arr)); } catch (e) {} }
-
     document.getElementById('rsvp-form').addEventListener('submit', function (e) {
       e.preventDefault();
       const name = document.getElementById('rsvp-name').value.trim();
-      const phone = document.getElementById('rsvp-phone').value.trim();
       const note = document.getElementById('rsvp-note').value.trim();
       if (!name) return;
-
-      const list = readRsvps();
-      list.push({
-        id: Date.now(), name, phone, attending,
-        adults: attending ? adultsCount : 0,
-        children: attending ? childrenCount : 0,
-        note, time: new Date().toLocaleString('sr-RS')
-      });
-      writeRsvps(list);
 
       document.getElementById('rsvp-form').classList.add('hidden');
       document.getElementById('rsvp-success').classList.remove('hidden');
@@ -1126,14 +1111,14 @@
       const msgEl = document.getElementById('rsvp-success-msg');
       if (attending) {
         const total = adultsCount + childrenCount;
-        msgEl.textContent = `Dragi ${name}, Vaša potvrda (${adultsCount} odraslih${childrenCount ? `, ${childrenCount} dece` : ''}, ukupno ${total}) je zabeležena. Radujemo se zajedničkom slavlju 7. marta 2027!`;
+        msgEl.textContent = `Dragi ${name}, Vaša potvrda (${adultsCount} odraslih${childrenCount ? `, ${childrenCount} dece` : ''}, ukupno ${total}) je spremna. Radujemo se zajedničkom slavlju 7. marta 2027!`;
       } else {
         msgEl.textContent = `Dragi ${name}, hvala Vam na javljanju. Žao nam je što nećete biti sa nama, ali ste u našim mislima.`;
       }
 
       const shareText = attending
-        ? `Potvrda dolaska — Emilija & Mladen (07.03.2027):\nIme: ${name}${phone ? `\nTelefon: ${phone}` : ''}\nStatus: Sa radošću dolazim\nOdrasli: ${adultsCount}\nDeca: ${childrenCount}${note ? `\nNapomena: ${note}` : ''}`
-        : `Odgovor na pozivnicu — Emilija & Mladen (07.03.2027):\nIme: ${name}${phone ? `\nTelefon: ${phone}` : ''}\nStatus: Nažalost nisam u mogućnosti${note ? `\nPoruka: ${note}` : ''}`;
+        ? `Potvrda dolaska — Emilija & Mladen (07.03.2027):\nIme: ${name}\nStatus: Sa radošću dolazim\nOdrasli: ${adultsCount}\nDeca: ${childrenCount}${note ? `\nNapomena: ${note}` : ''}`
+        : `Odgovor na pozivnicu — Emilija & Mladen (07.03.2027):\nIme: ${name}\nStatus: Nažalost nisam u mogućnosti${note ? `\nPoruka: ${note}` : ''}`;
       const enc = encodeURIComponent(shareText);
       document.getElementById('viber-share').href = `viber://forward?text=${enc}`;
       document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${enc}`;
@@ -1147,69 +1132,6 @@
       setAttendance(true);
       document.getElementById('rsvp-success').classList.add('hidden');
       document.getElementById('rsvp-form').classList.remove('hidden');
-    }
-
-    function openAdminModal() {
-      renderAdmin();
-      const m = document.getElementById('admin-modal');
-      m.classList.remove('hidden'); m.classList.add('flex');
-    }
-    function closeAdminModal() {
-      const m = document.getElementById('admin-modal');
-      m.classList.add('hidden'); m.classList.remove('flex');
-    }
-
-    function renderAdmin() {
-      const list = readRsvps();
-      let totalGuests = 0, yesCount = 0, noCount = 0;
-      list.forEach((it) => {
-        if (it.attending) { yesCount += 1; totalGuests += (it.adults || 0) + (it.children || 0); }
-        else noCount += 1;
-      });
-      document.getElementById('stat-total').textContent = totalGuests;
-      document.getElementById('stat-yes').textContent = yesCount;
-      document.getElementById('stat-no').textContent = noCount;
-
-      const empty = document.getElementById('admin-empty');
-      const wrap = document.getElementById('admin-list');
-      if (!list.length) { empty.classList.remove('hidden'); wrap.classList.add('hidden'); return; }
-      empty.classList.add('hidden'); wrap.classList.remove('hidden');
-      wrap.innerHTML = list.map((it) => `
-        <div class="p-3 rounded-2xl bg-ivory border border-gold/25 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold text-taupe">${esc(it.name)}</span>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium ${it.attending ? 'bg-gold/20 text-goldDeep' : 'bg-taupe/10 text-taupeSoft'}">
-              ${it.attending ? `Dolazi (${it.adults} odr. / ${it.children} dece)` : 'Sprečen/a'}
-            </span>
-          </div>
-          ${it.phone ? `<p class="text-[11px] text-taupeSoft mt-0.5">Tel: ${esc(it.phone)}</p>` : ''}
-          ${it.note ? `<p class="text-[11px] text-taupe italic mt-1">„${esc(it.note)}”</p>` : ''}
-          <p class="text-[10px] text-taupeSoft mt-1">${esc(it.time)}</p>
-        </div>`).join('');
-    }
-
-    function downloadCsv() {
-      const list = readRsvps();
-      const head = ['Ime i prezime', 'Telefon', 'Status', 'Odrasli', 'Deca', 'Ukupno', 'Napomena', 'Vreme'];
-      const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const rows = list.map((it) => [
-        q(it.name), q(it.phone),
-        q(it.attending ? 'Sa radošću dolazim' : 'Nažalost nisam u mogućnosti'),
-        q(it.adults), q(it.children), q((it.adults || 0) + (it.children || 0)),
-        q(it.note), q(it.time)
-      ]);
-      const csv = '\uFEFF' + [head.join(';'), ...rows.map((r) => r.join(';'))].join('\n');
-      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      const a = document.createElement('a');
-      a.href = url; a.download = 'Potvrde_Emilija_i_Mladen_07_03_2027.csv';
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function clearRsvps() { localStorage.removeItem(STORE_KEY); renderAdmin(); }
-
-    function esc(s) {
-      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     /* ===== POKRETANJE ===== */
