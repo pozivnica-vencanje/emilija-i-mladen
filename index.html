@@ -361,14 +361,16 @@
 /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
 .text-taupeSoft { color: #5A4A3A !important; }
 
-/* Slika kreće malo iznad datuma, datum stoji na nebu */
-.hero-img-area { top: 290px; }
+/* Originalna pozicija slike (kao na verziji koja ti se sviđa) */
+.hero-img-area {
+  top: 17.5%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 8%, #000 18%);
+          mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 8%, #000 18%);
+}
 
-/* Vrh slike se nikad ne seče (kupola ostaje cela) + meki prelaz */
-.hero-img-area img {
-  object-position: center top !important;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+/* Samo na širim ekranima, gde crkva ulazi pod datum, spusti je malo */
+@media (min-width: 600px) {
+  .hero-img-area { top: 22%; }
 }
 
 /* Datum odmah ispod imena, bez krstića i bez pozadine */
