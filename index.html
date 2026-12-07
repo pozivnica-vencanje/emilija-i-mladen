@@ -517,6 +517,27 @@
       .hero-name { font-size: min(13vw, 60px) !important; }
       .hero-img-area { margin-top: calc(-1 * min(13vw, 52px)) !important; }
     }
+         /* ===== HERO: veći naslovi ===== */
+    .hero-stagger-2 {
+      font-size: min(3.7vw, 15px) !important;
+      letter-spacing: .24em !important;
+      white-space: nowrap;
+    }
+    .hero-name { font-size: min(15vw, 72px) !important; }
+    .hero-amp  { font-size: min(8vw, 38px) !important; }
+
+    @media (max-height: 760px) {
+      .hero-stagger-2 { font-size: min(3.6vw, 14px) !important; }
+      .hero-name { font-size: min(14.5vw, 66px) !important; }
+    }
+
+    /* ===== FORMA: naslovi polja na sredini ===== */
+    #rsvp-form label,
+    #rsvp-form > div > span.block {
+      text-align: center;
+      padding-left: .24em; /* centrira uprkos razmaku između slova */
+    }
+    #rsvp-name { text-align: center; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
