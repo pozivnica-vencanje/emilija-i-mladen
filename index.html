@@ -361,17 +361,14 @@
 /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
 .text-taupeSoft { color: #5A4A3A !important; }
 
-/* Slika uvek počinje ispod datuma */
-.hero-img-area { top: max(17.5%, 230px); }
+/* Slika kreće malo iznad datuma, datum stoji na nebu */
+.hero-img-area { top: 290px; }
 
-@media (min-width: 768px) {
-  .hero-img-area { top: max(22%, 280px); }
-}
-
-/* Meki prelaz sa krem pozadine na sliku (samo gornja ivica) */
+/* Vrh slike se nikad ne seče (kupola ostaje cela) + meki prelaz */
 .hero-img-area img {
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
-          mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+  object-position: center top !important;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
 }
 
 /* Datum odmah ispod imena, bez krstića i bez pozadine */
