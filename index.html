@@ -397,13 +397,18 @@
   color: #4E3F31 !important;
   margin-top: 2px;
 }
-    /* Hero: poravnanje imena i gornjeg teksta */
-.hero-names {
-  transform: translateX(calc(-1 * min(3vw, 14px)));
+
+    /* Kartice lokacija: "PROSLAVA I GRAĐANSKO VENČANJE · 15:30" u jednom redu */
+#locations-section .rounded-\[1\.75rem\] > p:first-child {
+  white-space: nowrap;
+  font-size: min(2.6vw, 10px) !important;
+  letter-spacing: .14em !important;
+  padding-left: .14em; /* centrira tekst uprkos razmaku između slova */
 }
-.hero-stagger-2 {
-  padding-left: .3em; /* poništava višak razmaka posle poslednjeg slova */
-}
+
+/* Hero: vraćamo gornji tekst, imena manje pomerena ulevo */
+.hero-stagger-2 { padding-left: 0 !important; }
+.hero-names { transform: translateX(calc(-1 * min(2vw, 8px))) !important; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
