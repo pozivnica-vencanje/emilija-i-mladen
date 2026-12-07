@@ -377,16 +377,25 @@
     .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
 
     /* ===== "SKROLUJTE DO POTVRDE" preko dna slike ===== */
-    .hero-stagger-5 {
-      position: absolute !important;
-      left: 0; right: 0; bottom: 10px;
-      z-index: 6;
+     .hero-stagger-5 {
+      position: fixed !important;
+      left: 0; right: 0; bottom: 14px;
+      z-index: 55;
       padding: 0 !important;
+      pointer-events: none;
     }
+    .hero-stagger-5 a { pointer-events: auto; }
     .hero-stagger-5 span {
       color: #4E3F31;
       text-shadow: 0 0 4px rgba(255,255,255,1), 0 0 12px rgba(255,255,255,.95);
     }
+    /* nestaje kad gost krene da skroluje */
+    .hero-active .hero-stagger-5.scrolled-away {
+      opacity: 0 !important;
+      transform: translateY(10px) !important;
+      transition-delay: 0s !important;
+    }
+    .hero-stagger-5.scrolled-away a { pointer-events: none; }
 
     @keyframes scrollWheel { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
     .scroll-wheel { animation: scrollWheel 1.85s infinite ease-in-out; }
