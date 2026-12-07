@@ -375,10 +375,10 @@
   top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
   width: 100% !important;
   aspect-ratio: 606 / 907;
-  margin-top: calc(-1 * min(9vw, 42px));  /* nebo ulazi ispod datuma */
+  margin-top: calc(-1 * min(9vw, 42px));
   z-index: 1;
 
-  /* maglovit prelaz gore i dole + blago sa strana (sakriva papirni rub) */
+  /* maglovit prelaz gore i dole + blago sa strana */
   -webkit-mask-image:
     linear-gradient(to bottom,
       transparent 0%,
@@ -386,8 +386,10 @@
       rgba(0,0,0,.6) 8%,
       rgba(0,0,0,.9) 12%,
       #000 15%,
-      #000 93%,
-      rgba(0,0,0,.6) 97%,
+      #000 89%,
+      rgba(0,0,0,.9) 92%,
+      rgba(0,0,0,.6) 95%,
+      rgba(0,0,0,.25) 98%,
       transparent 100%),
     linear-gradient(to right,
       transparent 0%, #000 3%, #000 97%, transparent 100%);
@@ -399,12 +401,33 @@
       rgba(0,0,0,.6) 8%,
       rgba(0,0,0,.9) 12%,
       #000 15%,
-      #000 93%,
-      rgba(0,0,0,.6) 97%,
+      #000 89%,
+      rgba(0,0,0,.9) 92%,
+      rgba(0,0,0,.6) 95%,
+      rgba(0,0,0,.25) 98%,
       transparent 100%),
     linear-gradient(to right,
       transparent 0%, #000 3%, #000 97%, transparent 100%);
           mask-composite: intersect;
+}
+
+/* Krem izmaglica preko dna, kao gore */
+.hero-img-area::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 9%;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to top,
+    rgba(250,247,242,.95) 0%,
+    rgba(250,247,242,.6) 35%,
+    rgba(250,247,242,.2) 70%,
+    rgba(250,247,242,0) 100%);
+}
+
+/* Pozadina hero dela dole iste boje kao sledeća sekcija (nema linije) */
+.hero-camera {
+  background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 40%, #FAF7F2 100%) !important;
 }
 
 .hero-stagger-5 {
