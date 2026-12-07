@@ -361,21 +361,26 @@
 /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
 .text-taupeSoft { color: #5A4A3A !important; }
 
- /* Crkva ostaje gde je bila */
-.hero-img-area { top: 17.5%; }
+/* Slika uvek počinje ispod datuma */
+.hero-img-area { top: max(17.5%, 230px); }
 
-/* Datum iznad crkve, sa mekom krem pozadinom samo iza sebe */
+@media (min-width: 768px) {
+  .hero-img-area { top: max(22%, 280px); }
+}
+
+/* Meki prelaz sa krem pozadine na sliku (samo gornja ivica) */
+.hero-img-area img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 6%);
+}
+
+/* Datum odmah ispod imena, bez krstića i bez pozadine */
 .hero-stagger-4 {
   position: relative;
   z-index: 5;
   margin-top: 2px !important;
-  padding: 10px 0;
-  background: radial-gradient(
-    ellipse 55% 60% at center,
-    rgba(250,245,236,.95) 0%,
-    rgba(250,245,236,.85) 50%,
-    rgba(250,245,236,0) 100%
-  );
+  padding: 6px 0;
+  background: none;
 }
 .hero-stagger-4 svg { display: none; }
 .hero-stagger-4 > div:last-child { margin-top: 0 !important; }
@@ -388,6 +393,7 @@
   text-shadow: 0 0 6px rgba(250,245,236,.9);
 }
 
+/* Linije levo i desno od datuma */
 .hero-stagger-4 .bg-gradient-to-r,
 .hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
 .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
