@@ -552,6 +552,19 @@
     .hero-stagger-5 {
       bottom: calc(10px + env(safe-area-inset-bottom)) !important;
     }
+         /* ===== iOS 26 Safari: providna donja traka ===== */
+    /* skrivena YouTube kutija daleko od dna ekrana */
+    #yt-hidden-host {
+      bottom: auto !important;
+      top: -400px !important;
+    }
+    /* iskrice ne dodiruju samo dno ekrana */
+    #fx-canvas {
+      inset: auto !important;
+      top: 0 !important;
+      left: 0 !important;
+      height: 100svh !important;
+    }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
