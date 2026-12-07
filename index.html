@@ -350,15 +350,16 @@
             /* ===== VIDLJIVOST: jače zlato + crni datum ===== */
 
     /* Zlatni naslovi i brojevi (Dragi naši, Odbrojavanje, Program dana, brojevi...) */
-    .gold-text {
-      background-image: linear-gradient(115deg, #3F2905 0%, #75500F 28%, #A47A28 50%, #75500F 72%, #3F2905 100%);
-    }
-    /* Mala zlatna slova (DO NAŠEG DANA, SATNICA I LOKACIJE, MART 2027...) */
-    .gold-text-soft {
-      background-image: linear-gradient(115deg, #4A3208 0%, #7C5814 50%, #4A3208 100%);
-    }
-    /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
-    .text-taupeSoft { color: #5A4A3A !important; }
+ /* Zlatni naslovi i brojevi — zlatnije, a i dalje čitljivo */
+.gold-text {
+  background-image: linear-gradient(115deg, #5C3D08 0%, #8C6416 28%, #B98B2E 50%, #8C6416 72%, #5C3D08 100%);
+}
+/* Mala zlatna slova (DO NAŠEG DANA, SATNICA I LOKACIJE, MART 2027...) */
+.gold-text-soft {
+  background-image: linear-gradient(115deg, #5E4009 0%, #946B1A 50%, #5E4009 100%);
+}
+/* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
+.text-taupeSoft { color: #5A4A3A !important; }
 
       /* Datum u hero delu: bordo kao imena, odmah ispod njih, bez krstića */
     .hero-stagger-4 { margin-top: 2px !important; }
@@ -376,6 +377,19 @@
     .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
     .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
         .hero-img-area { top: 20%; }
+
+    /* ===== PROGRAM DANA: veća satnica ===== */
+#locations-section .space-y-6 .glass-gold > span.gold-text {
+  display: inline-block;
+  font-size: 30px !important;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: .02em;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+    #locations-section .space-y-6 .glass-gold h3 { font-size: 12.5px !important; margin-top: 4px; }
+#locations-section .space-y-6 .glass-gold p  { font-size: 18px !important; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
