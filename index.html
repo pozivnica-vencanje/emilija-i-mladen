@@ -1451,6 +1451,11 @@
     }
 
     /* ===== POKRETANJE ===== */
+        /* "Skrolujte" nestaje kad gost krene da skroluje, vraća se na vrhu */
+    const scrollHint = document.querySelector('.hero-stagger-5');
+    window.addEventListener('scroll', () => {
+      scrollHint.classList.toggle('scrolled-away', window.scrollY > 60);
+    }, { passive: true });
     buildEnvelope();
     buildSparks();
     setupFx();
