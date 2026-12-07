@@ -444,6 +444,27 @@
     .rsvp-section p {
   text-wrap: balance;
 }
+    /* Niži ekrani (iPhone 14, 13, 12, SE...) */
+@media (max-width: 599px) and (max-height: 760px) {
+  /* Crkva malo niže, da kupole ne idu pod datum */
+  .hero-img-area { top: 19%; }
+
+  /* Tekst još malo gore */
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4 {
+    transform: translateY(-38px);
+  }
+
+  /* Datum malo manji i sa jačim oreolom, za svaki slučaj */
+  .hero-stagger-4 .font-serif {
+    font-size: min(6vw, 24px) !important;
+    text-shadow:
+      0 0 3px  rgba(250,245,236,1),
+      0 0 10px rgba(250,245,236,.9);
+  }
+}
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
