@@ -362,18 +362,31 @@
 .text-taupeSoft { color: #5A4A3A !important; }
 
 /* Originalna pozicija slike (kao na verziji koja ti se sviđa) */
+/* ===== SLIKA ===== */
 .hero-img-area {
-  top: 17.5%;
+  top: 13%;   /* bilo 17.5%, manje = slika ide gore */
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 8%, #000 18%);
           mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.5) 8%, #000 18%);
 }
 
-/* Samo na širim ekranima, gde crkva ulazi pod datum, spusti je malo */
-@media (min-width: 600px) {
-  .hero-img-area { top: 22%; }
+/* Slika se poravnava od dna, pa se vide cipele i haljina */
+.hero-img-area img {
+  object-position: center 80% !important;
 }
 
-/* Datum odmah ispod imena, bez krstića i bez pozadine */
+@media (min-width: 600px) {
+  .hero-img-area { top: 18%; }
+}
+
+/* ===== SAV TEKST GORE ===== */
+.hero-stagger-1,
+.hero-stagger-2,
+.hero-stagger-3,
+.hero-stagger-4 {
+  transform: translateY(-28px);
+}
+
+/* ===== DATUM ===== */
 .hero-stagger-4 {
   position: relative;
   z-index: 5;
@@ -392,7 +405,6 @@
   text-shadow: 0 0 6px rgba(250,245,236,.9);
 }
 
-/* Linije levo i desno od datuma */
 .hero-stagger-4 .bg-gradient-to-r,
 .hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
 .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
