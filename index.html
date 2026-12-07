@@ -2,9 +2,10 @@
 <html lang="sr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF7F2" />
   <title>Emilija &amp; Mladen - Pozivnica za venčanje | 07.03.2027.</title>
-  <meta name="theme-color" content="#F6EEE0" />
+  
   <link rel="preload" as="image" href="pozadina1.png" />
 
   <!-- Open Graph / Viber / WhatsApp / Messenger -->
@@ -538,6 +539,19 @@
       padding-left: .24em; /* centrira uprkos razmaku između slova */
     }
     #rsvp-name { text-align: center; }
+         /* ===== iPhone: dno ekrana bez trake, dugmad iznad crtice ===== */
+    html { background: #FAF7F2; }
+
+    .floating-loc-btn,
+    .floating-sound-btn {
+      bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+    }
+    .music-hint {
+      bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    }
+    .hero-stagger-5 {
+      bottom: calc(10px + env(safe-area-inset-bottom)) !important;
+    }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
