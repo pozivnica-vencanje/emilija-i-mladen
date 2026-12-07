@@ -565,6 +565,7 @@
       left: 0 !important;
       height: 100svh !important;
     }
+         html, body { background: #FAF7F2 !important; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
@@ -1302,6 +1303,7 @@
       const hero = document.getElementById('hero-section');
       const fx = document.getElementById('fx-canvas');
       const cta = intro.querySelector('.intro-cta');
+            intro.style.display = '';
 
       // Natpis nestaje, zlato počinje da se puni
       cta.style.animation = 'none';
@@ -1314,7 +1316,7 @@
       later(() => { fx.classList.remove('low'); startFx(); }, FILL_TIME + 800);
       later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, FILL_TIME + 1700);
       later(() => intro.classList.add('is-gone'), FILL_TIME + 1900);
-      later(() => fx.classList.add('low'), FILL_TIME + 3400);
+            later(() => { intro.style.display = 'none'; }, FILL_TIME + 3400);
     }
 
     function replayIntro() {
@@ -1325,6 +1327,7 @@
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
       const cta = intro.querySelector('.intro-cta');
+            intro.style.display = '';
       intro.classList.add('no-trans');
       intro.classList.remove('opening', 'parting');
       hero.classList.remove('hero-active');
