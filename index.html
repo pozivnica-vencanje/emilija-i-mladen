@@ -361,64 +361,54 @@
 /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
 .text-taupeSoft { color: #5A4A3A !important; }
 
-/* ===== HERO tačno visine vidljivog ekrana (Safari fix) ===== */
-section:has(.hero-img-area) {
-  height: 100svh !important;
-  min-height: 100svh !important;
+/* ===== HERO: tekst gore, slika ispod — cela, pune širine ===== */
+.hero-camera {
+  min-height: auto !important;
+  justify-content: flex-start !important;
 }
 
-/* ===== SLIKA: cela, iznad dugmića, nikad preko teksta ===== */
+#hero-text { order: 1; }
+
 .hero-img-area {
-  --odnos: 1.5;            /* visina / širina slike (907/606) */
-  --mesto-za-tekst: 205px; /* prostor gore za tekst */
-  --dno: 40px;             /* podiže sliku iznad dugmića */
-
-  top: auto !important;
-  bottom: var(--dno) !important;
-  right: auto !important;
-  left: 50% !important;
-  transform: translateX(-50%);
-  height: calc(100% - var(--mesto-za-tekst) - var(--dno)) !important;
-  width: auto !important;
-  aspect-ratio: 1 / var(--odnos);
-  max-width: 100%;
-
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 15%, #000 94%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image:
-    linear-gradient(to bottom, transparent 0%, #000 15%, #000 94%, transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-          mask-composite: intersect;
-}
-
-.hero-img-area img {
+  order: 2;
+  position: relative !important;
+  top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
   width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  object-position: center bottom !important;
+  aspect-ratio: 606 / 907;           /* tačan odnos slike = ništa se ne seče */
+  margin-top: calc(-1 * min(7vw, 32px)); /* nebo blago ulazi ispod datuma */
+  z-index: 1;
+  /* samo poslednji tanki deo pločnika se meko pretapa */
+  -webkit-mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 95%, transparent 100%);
 }
 
-/* Visoki ekrani: slika cele širine, bez bočnog pretapanja */
-@media (min-height: 761px) {
-  .hero-img-area {
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 94%, transparent 100%);
-            mask-image: linear-gradient(to bottom, transparent 0%, #000 15%, #000 94%, transparent 100%);
-  }
+.hero-stagger-5 {
+  order: 3;
+  padding-top: 10px !important;
+  padding-bottom: 18px !important;
 }
+
+/* Slika bez stalnog zuma (zum je sekao dno) */
+.hero-photo {
+  object-fit: cover !important;
+  object-position: center !important;
+  transform: scale(1.08);
+}
+.hero-active .hero-photo { transform: scale(1); }
+.hero-active .hero-kb { animation: none !important; }
+
+/* Gornji meki prelaz ostaje, donja magla ne pokriva cipele */
+.hero-fade-top { height: 12%; }
+.hero-mist { display: none; }
 
 /* ===== TEKST IZNAD SLIKE ===== */
 .hero-stagger-1,
 .hero-stagger-2,
-.hero-stagger-3,
 .hero-stagger-4 {
   position: relative;
   z-index: 5;
 }
-
-.hero-stagger-2,
-.hero-stagger-3 {
+.hero-stagger-2 {
   text-shadow:
     0 0 4px  rgba(250,245,236,.95),
     0 0 14px rgba(250,245,236,.8);
@@ -447,13 +437,6 @@ section:has(.hero-img-area) {
 .hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
 .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
 .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
-
-/* ===== NIŽI EKRANI (iPhone SE, 14...) ===== */
-@media (max-width: 599px) and (max-height: 760px) {
-  .hero-stagger-4 .font-serif {
-    font-size: min(6vw, 24px) !important;
-  }
-}
 
     /* ===== PROGRAM DANA: veća satnica ===== */
 #locations-section .space-y-6 .glass-gold > span.gold-text {
