@@ -1294,7 +1294,7 @@
       document.querySelectorAll('#intro .seam, #intro .seam-glow').forEach(p => { p.style.strokeDashoffset = '0'; });
     }
 
-    function openInvitation() {
+        function openInvitation() {
       if (hasOpened) return;
       hasOpened = true;
       startMusic(); // mora biti unutar dodira
@@ -1303,7 +1303,6 @@
       const hero = document.getElementById('hero-section');
       const fx = document.getElementById('fx-canvas');
       const cta = intro.querySelector('.intro-cta');
-            intro.style.display = '';
 
       // Natpis nestaje, zlato počinje da se puni
       cta.style.animation = 'none';
@@ -1316,10 +1315,11 @@
       later(() => { fx.classList.remove('low'); startFx(); }, FILL_TIME + 800);
       later(() => { hero.classList.add('hero-active'); document.body.classList.remove('locked'); }, FILL_TIME + 1700);
       later(() => intro.classList.add('is-gone'), FILL_TIME + 1900);
-            later(() => { intro.style.display = 'none'; }, FILL_TIME + 3400);
+      later(() => fx.classList.add('low'), FILL_TIME + 3400);
+      // Koverta se potpuno uklanja (iOS 26 Safari: providna donja traka)
+      later(() => { intro.style.display = 'none'; }, FILL_TIME + 3400);
     }
-
-    function replayIntro() {
+        function replayIntro() {
       openTimers.forEach(clearTimeout);
       openTimers = [];
       hasOpened = false;
@@ -1327,7 +1327,7 @@
       const intro = document.getElementById('intro');
       const hero = document.getElementById('hero-section');
       const cta = intro.querySelector('.intro-cta');
-            intro.style.display = '';
+      intro.style.display = '';
       intro.classList.add('no-trans');
       intro.classList.remove('opening', 'parting');
       hero.classList.remove('hero-active');
@@ -1340,7 +1340,6 @@
       intro.classList.remove('is-gone');
       document.body.classList.add('locked');
     }
-
     /* ===== 5. PRESIJAVANJE SAMO ZA VIDLJIV TEKST ===== */
     function initShine() {
       const els = document.querySelectorAll('.gold-text, .wine-text');
