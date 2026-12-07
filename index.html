@@ -527,7 +527,55 @@
     .rsvp-section p {
   text-wrap: balance;
 }
+/* ===== Slika više, slova preko plavog neba ===== */
+.hero-img-area {
+  margin-top: calc(-1 * min(19vw, 82px)) !important;
 
+  -webkit-mask-image:
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0,0,0,.5) 3%,
+      rgba(0,0,0,.85) 6%,
+      #000 9%,
+      #000 89%,
+      rgba(0,0,0,.9) 92%,
+      rgba(0,0,0,.6) 95%,
+      rgba(0,0,0,.25) 98%,
+      transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+          mask-image:
+    linear-gradient(to bottom,
+      transparent 0%,
+      rgba(0,0,0,.5) 3%,
+      rgba(0,0,0,.85) 6%,
+      #000 9%,
+      #000 89%,
+      rgba(0,0,0,.9) 92%,
+      rgba(0,0,0,.6) 95%,
+      rgba(0,0,0,.25) 98%,
+      transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
+          mask-composite: intersect !important;
+}
+
+/* Krem izmaglica tanja i blaža, da nebo ostane plavo */
+.hero-fade-top {
+  height: 8% !important;
+  background: linear-gradient(to bottom,
+    rgba(251,247,240,.7) 0%,
+    rgba(251,247,240,0) 100%) !important;
+}
+
+/* Imena čitljiva i preko plavog */
+.hero-name {
+  filter: drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.6));
+}
+
+/* Niži ekrani: isto podizanje */
+@media (max-height: 760px) {
+  .hero-img-area { margin-top: calc(-1 * min(19vw, 78px)) !important; }
+}
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
