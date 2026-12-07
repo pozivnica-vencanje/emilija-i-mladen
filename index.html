@@ -581,6 +581,9 @@
       width: 100% !important;
       height: 100svh !important;
     }
+         /* ===== iOS: stranica skroluje normalno, sadržaj ide ispod Safari traka ===== */
+    html, body { overflow-x: visible !important; }
+    body { overflow-x: clip !important; }
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
