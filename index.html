@@ -37,7 +37,7 @@
     };
   </script>
 
-  <style>
+   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
@@ -55,13 +55,14 @@
     }
     @media (max-width: 480px) { .invitation-shell { max-width: 100%; box-shadow: none; } }
 
+    /* ===== BOJE TEKSTA ===== */
     .gold-text {
-      background: linear-gradient(115deg, #845D18 0%, #C9A456 28%, #F4E0A6 50%, #C9A456 72%, #845D18 100%);
+      background: linear-gradient(115deg, #5C3D08 0%, #8C6416 28%, #B98B2E 50%, #8C6416 72%, #5C3D08 100%);
       background-size: 220% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .gold-text-soft {
-      background: linear-gradient(115deg, #8F671E 0%, #C9A456 50%, #8F671E 100%);
+      background: linear-gradient(115deg, #5E4009 0%, #946B1A 50%, #5E4009 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
     .wine-text {
@@ -69,6 +70,8 @@
       background-size: 220% auto;
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
     }
+    .text-taupeSoft { color: #5A4A3A !important; }
+
     /* Presijavanje samo dok je tekst na ekranu (ne u hero delu) */
     .gold-text.shine-on { animation: shimmer 7s ease-in-out infinite; }
     .wine-text.shine-on { animation: shimmer 8s ease-in-out infinite; }
@@ -80,6 +83,7 @@
       margin: -.25em -.3em -.15em;
     }
 
+    /* ===== DUGMIĆI I STAKLO ===== */
     .glass-gold {
       background: linear-gradient(155deg, rgba(255,255,255,0.95), rgba(250,247,242,0.86));
       border: 1px solid rgba(201,164,86,0.38);
@@ -129,7 +133,6 @@
     #intro.parting #flap-left { transform: translate3d(-104%,0,0); }
     #intro.parting #flap-right { transform: translate3d(104%,0,0); }
 
-    /* Zlatno punjenje */
     .seam, .seam-glow { transition: stroke-dashoffset 3.2s cubic-bezier(.45,.05,.3,1); }
     .gold-bit { opacity: 0; transition: opacity 1.5s ease; }
     #intro.filling .gold-bit { opacity: 1; }
@@ -181,7 +184,6 @@
     #intro.opening .seal-pulse { animation: none; opacity: 0; }
     @keyframes ringPulse { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
 
-    /* Bordo tekst kao pečat */
     .intro-cta {
       position: absolute; left: 0; right: 0; top: calc(50% + 78px); margin: 0; z-index: 6;
       text-align: center; color: #6E1A2A;
@@ -209,28 +211,86 @@
     }
     #intro.parting .intro-flash { opacity: .85; transition-delay: .9s; }
 
-    /* ============ 2. HERO — TEKST GORE, SLIKA ISPOD ============ */
+    /* ============ 2. HERO — TEKST GORE, SLIKA ISPOD (CELA, PUNE ŠIRINE) ============ */
     .hero-camera {
-      position: relative; width: 100%; min-height: 100svh; overflow: hidden;
-      background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 38%, #EEDFC8 100%);
+      position: relative; width: 100%; overflow: hidden;
+      justify-content: flex-start !important;
+      background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 40%, #FAF7F2 100%);
     }
-    .hero-img-area { position: absolute; left: 0; right: 0; top: 9%; bottom: 0; overflow: hidden; }
+
+    #hero-text { order: 1; }
+
+    .hero-img-area {
+      order: 2;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 606 / 907;              /* tačan odnos slike — ništa se ne seče */
+      margin-top: calc(-1 * min(19vw, 82px)); /* nebo ulazi ispod datuma */
+      z-index: 1;
+      overflow: hidden;
+
+      /* kratka izmaglica gore, duga i meka dole, blago sa strana */
+      -webkit-mask-image:
+        linear-gradient(to bottom,
+          transparent 0%,
+          rgba(0,0,0,.5) 3%,
+          rgba(0,0,0,.85) 6%,
+          #000 9%,
+          #000 86%,
+          rgba(0,0,0,.92) 89%,
+          rgba(0,0,0,.75) 92%,
+          rgba(0,0,0,.5) 95%,
+          rgba(0,0,0,.22) 98%,
+          transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image:
+        linear-gradient(to bottom,
+          transparent 0%,
+          rgba(0,0,0,.5) 3%,
+          rgba(0,0,0,.85) 6%,
+          #000 9%,
+          #000 86%,
+          rgba(0,0,0,.92) 89%,
+          rgba(0,0,0,.75) 92%,
+          rgba(0,0,0,.5) 95%,
+          rgba(0,0,0,.22) 98%,
+          transparent 100%),
+        linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+              mask-composite: intersect;
+    }
+
+    /* Krem izmaglica preko vrha neba */
     .hero-fade-top {
-      position: absolute; left: 0; right: 0; top: 0; height: 13%; z-index: 2; pointer-events: none;
-      background: linear-gradient(to bottom, #FBF7F0 0%, rgba(251,247,240,0) 100%);
+      position: absolute; left: 0; right: 0; top: 0; height: 8%; z-index: 2; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(251,247,240,.7) 0%, rgba(251,247,240,0) 100%);
     }
+
+    /* Mekana bela izmaglica preko dna — slika se utapa u pozadinu */
+    .hero-img-area::after {
+      content: "";
+      position: absolute; left: 0; right: 0; bottom: 0;
+      height: 13%;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(to top,
+        rgba(250,247,242,1) 0%,
+        rgba(250,247,242,.8) 18%,
+        rgba(250,247,242,.5) 38%,
+        rgba(250,247,242,.22) 60%,
+        rgba(250,247,242,.06) 82%,
+        rgba(250,247,242,0) 100%);
+    }
+
     .hero-plx, .hero-kb { position: absolute; inset: 0; }
-    .hero-kb { will-change: transform; }
 
     .hero-photo {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: 50% 32%;
-      transform: scale(1.3); opacity: 0;
+      object-fit: cover; object-position: center;
+      transform: scale(1.08); opacity: 0;
       transition: transform 2.9s cubic-bezier(.22,1,.36,1), opacity 1.4s ease;
     }
-    .hero-active .hero-photo { transform: scale(1.06); opacity: 1; }
-    .hero-active .hero-kb { animation: kenBurns 26s ease-in-out 3.2s infinite alternate; }
-    @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.05) translateY(-6px); } }
+    .hero-active .hero-photo { transform: scale(1); opacity: 1; }
 
     .hero-sun {
       position: absolute; left: 55%; top: 30%; width: 140%; aspect-ratio: 1;
@@ -248,20 +308,23 @@
     .hero-active .hero-sheen { animation: sheen 2.6s ease-in-out 2.6s forwards; }
     @keyframes sheen { to { transform: translateX(130%); } }
 
-    .hero-mist {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 14%; z-index: 3; pointer-events: none;
-      background: linear-gradient(to bottom, rgba(250,247,242,0), #FAF7F2 95%);
-    }
+    .hero-mist { display: none; }
 
+    /* ===== IMENA ===== */
     .hero-names {
       display: flex; flex-direction: row; flex-wrap: nowrap;
       align-items: baseline; justify-content: center; gap: .32em;
       white-space: nowrap;
       filter: drop-shadow(0 1px 8px rgba(255,255,255,.9));
+      transform: translateX(calc(-1 * min(2vw, 8px)));
     }
-    .hero-name { font-size: min(14vw, 66px); line-height: 1.1; }
+    .hero-name {
+      font-size: min(14vw, 66px); line-height: 1.1;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.6));
+    }
     .hero-amp { font-size: min(7.5vw, 36px); line-height: 1; }
 
+    /* ===== POJAVLJIVANJE TEKSTA ===== */
     .hero-stagger {
       opacity: 0; transform: translateY(16px);
       transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1s cubic-bezier(.22,1,.36,1);
@@ -271,6 +334,15 @@
     .hero-active .hero-stagger-2 { transition-delay: .8s; }
     .hero-active .hero-stagger-4 { transition-delay: 3.3s; }
     .hero-active .hero-stagger-5 { transition-delay: 3.8s; }
+
+    .hero-stagger-1,
+    .hero-stagger-2,
+    .hero-stagger-4 { position: relative; z-index: 5; }
+
+    .hero-stagger-2 {
+      padding-left: 0 !important;
+      text-shadow: 0 0 4px rgba(250,245,236,.95), 0 0 14px rgba(250,245,236,.8);
+    }
 
     .name-write {
       display: inline-block;
@@ -283,8 +355,46 @@
     .amp-fade { opacity: 0; transform: scale(.6) rotate(-10deg); display: inline-block; transition: opacity .8s ease 1.9s, transform .9s cubic-bezier(.22,1,.36,1) 1.9s; }
     .hero-active .amp-fade { opacity: 1; transform: scale(1) rotate(0); }
 
+    /* ===== DATUM ===== */
+    .hero-stagger-4 {
+      margin-top: 2px !important;
+      padding: 6px 0;
+      background: none;
+    }
+    .hero-stagger-4 svg { display: none; }
+    .hero-stagger-4 > div:last-child { margin-top: 0 !important; }
+
+    .hero-stagger-4 .font-serif {
+      color: #6E1A2A !important;
+      font-size: min(7vw, 28px) !important;
+      font-weight: 700;
+      letter-spacing: .2em !important;
+      text-shadow: 0 0 3px rgba(250,245,236,1), 0 0 10px rgba(250,245,236,.9);
+    }
+    .hero-stagger-4 .bg-gradient-to-r,
+    .hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
+    .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
+    .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
+
+    /* ===== "SKROLUJTE DO POTVRDE" preko dna slike ===== */
+    .hero-stagger-5 {
+      position: absolute !important;
+      left: 0; right: 0; bottom: 10px;
+      z-index: 6;
+      padding: 0 !important;
+    }
+    .hero-stagger-5 span {
+      color: #4E3F31;
+      text-shadow: 0 0 4px rgba(255,255,255,1), 0 0 12px rgba(255,255,255,.95);
+    }
+
     @keyframes scrollWheel { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
     .scroll-wheel { animation: scrollWheel 1.85s infinite ease-in-out; }
+
+    /* Niži ekrani */
+    @media (max-height: 760px) {
+      .hero-img-area { margin-top: calc(-1 * min(19vw, 78px)); }
+    }
 
     /* ============ OSTALE SEKCIJE ============ */
     .arch-glass {
@@ -312,6 +422,37 @@
     @keyframes tickPop { 0% { transform: translateY(-5px); opacity: .3; } 100% { transform: translateY(0); opacity: 1; } }
     .tick { display: inline-block; animation: tickPop .45s cubic-bezier(.22,1,.36,1); }
 
+    /* ===== PROGRAM DANA ===== */
+    #locations-section .space-y-6 .glass-gold > span.gold-text {
+      display: inline-block;
+      font-size: 30px !important;
+      line-height: 1.1;
+      font-weight: 700;
+      letter-spacing: .02em;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "lnum" 1;
+    }
+    #locations-section .space-y-6 .glass-gold h3 { font-size: 12.5px !important; margin-top: 4px; }
+    #locations-section .space-y-6 .glass-gold p {
+      font-size: 18.5px !important;
+      font-weight: 500;
+      line-height: 1.35;
+      color: #4E3F31 !important;
+      margin-top: 2px;
+    }
+
+    /* Kartice lokacija: naslov u jednom redu */
+    #locations-section .rounded-\[1\.75rem\] > p:first-child {
+      white-space: nowrap;
+      font-size: min(2.6vw, 10px) !important;
+      letter-spacing: .14em !important;
+      padding-left: .14em;
+    }
+
+    /* Potvrda dolaska: ravnomeran prelom teksta */
+    #rsvp-section p { text-wrap: balance; }
+
+    /* ============ ISKRICE, PLUTAJUĆA DUGMAD ============ */
     #fx-canvas { position: fixed; inset: 0; z-index: 82; pointer-events: none; opacity: 0; transition: opacity 1.5s ease; }
     #fx-canvas.on { opacity: 1; }
     #fx-canvas.low { z-index: 40; }
@@ -344,238 +485,9 @@
     @keyframes soundWave { 0%,100% { height: 4px; } 50% { height: 15px; } }
 
     @media (prefers-reduced-motion: reduce) {
-      .hero-active .hero-kb, .seal-wrap, .seal-pulse, .spark, .intro-cta,
+      .seal-wrap, .seal-pulse, .spark, .intro-cta,
       .gold-text.shine-on, .wine-text.shine-on { animation: none !important; }
     }
-            /* ===== VIDLJIVOST: jače zlato + crni datum ===== */
-
-    /* Zlatni naslovi i brojevi (Dragi naši, Odbrojavanje, Program dana, brojevi...) */
- /* Zlatni naslovi i brojevi — zlatnije, a i dalje čitljivo */
-.gold-text {
-  background-image: linear-gradient(115deg, #5C3D08 0%, #8C6416 28%, #B98B2E 50%, #8C6416 72%, #5C3D08 100%);
-}
-/* Mala zlatna slova (DO NAŠEG DANA, SATNICA I LOKACIJE, MART 2027...) */
-.gold-text-soft {
-  background-image: linear-gradient(115deg, #5E4009 0%, #946B1A 50%, #5E4009 100%);
-}
-/* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
-.text-taupeSoft { color: #5A4A3A !important; }
-
-/* ===== HERO: tekst gore, slika ispod — cela, pune širine ===== */
-.hero-camera {
-  min-height: auto !important;
-  justify-content: flex-start !important;
-}
-
-#hero-text { order: 1; }
-
-.hero-img-area {
-  order: 2;
-  position: relative !important;
-  top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
-  width: 100% !important;
-  aspect-ratio: 606 / 907;
-  margin-top: calc(-1 * min(9vw, 42px));
-  z-index: 1;
-
-  /* maglovit prelaz gore i dole + blago sa strana */
-  -webkit-mask-image:
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0,0,0,.25) 4%,
-      rgba(0,0,0,.6) 8%,
-      rgba(0,0,0,.9) 12%,
-      #000 15%,
-      #000 89%,
-      rgba(0,0,0,.9) 92%,
-      rgba(0,0,0,.6) 95%,
-      rgba(0,0,0,.25) 98%,
-      transparent 100%),
-    linear-gradient(to right,
-      transparent 0%, #000 3%, #000 97%, transparent 100%);
-  -webkit-mask-composite: source-in;
-          mask-image:
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0,0,0,.25) 4%,
-      rgba(0,0,0,.6) 8%,
-      rgba(0,0,0,.9) 12%,
-      #000 15%,
-      #000 89%,
-      rgba(0,0,0,.9) 92%,
-      rgba(0,0,0,.6) 95%,
-      rgba(0,0,0,.25) 98%,
-      transparent 100%),
-    linear-gradient(to right,
-      transparent 0%, #000 3%, #000 97%, transparent 100%);
-          mask-composite: intersect;
-}
-
-/* Krem izmaglica preko dna, kao gore */
-.hero-img-area::after {
-  content: "";
-  position: absolute; left: 0; right: 0; bottom: 0;
-  height: 9%;
-  z-index: 3;
-  pointer-events: none;
-  background: linear-gradient(to top,
-    rgba(250,247,242,.95) 0%,
-    rgba(250,247,242,.6) 35%,
-    rgba(250,247,242,.2) 70%,
-    rgba(250,247,242,0) 100%);
-}
-
-/* Pozadina hero dela dole iste boje kao sledeća sekcija (nema linije) */
-.hero-camera {
-  background: linear-gradient(180deg, #FCF9F3 0%, #F8F0E3 40%, #FAF7F2 100%) !important;
-}
-
-.hero-stagger-5 {
-  order: 3;
-  padding-top: 10px !important;
-  padding-bottom: 18px !important;
-}
-
-/* Slika bez stalnog zuma (zum je sekao dno) */
-.hero-photo {
-  object-fit: cover !important;
-  object-position: center !important;
-  transform: scale(1.08);
-}
-.hero-active .hero-photo { transform: scale(1); }
-.hero-active .hero-kb { animation: none !important; }
-
-/* Gornji meki prelaz ostaje, donja magla ne pokriva cipele */
-.hero-fade-top {
-  height: 16% !important;
-  background: linear-gradient(to bottom,
-    rgba(251,247,240,.95) 0%,
-    rgba(251,247,240,.6) 35%,
-    rgba(251,247,240,.2) 70%,
-    rgba(251,247,240,0) 100%) !important;
-}
-.hero-mist { display: none; }
-
-/* ===== TEKST IZNAD SLIKE ===== */
-.hero-stagger-1,
-.hero-stagger-2,
-.hero-stagger-4 {
-  position: relative;
-  z-index: 5;
-}
-.hero-stagger-2 {
-  text-shadow:
-    0 0 4px  rgba(250,245,236,.95),
-    0 0 14px rgba(250,245,236,.8);
-}
-
-/* ===== DATUM ===== */
-.hero-stagger-4 {
-  margin-top: 2px !important;
-  padding: 6px 0;
-  background: none;
-}
-.hero-stagger-4 svg { display: none; }
-.hero-stagger-4 > div:last-child { margin-top: 0 !important; }
-
-.hero-stagger-4 .font-serif {
-  color: #6E1A2A !important;
-  font-size: min(7vw, 28px) !important;
-  font-weight: 700;
-  letter-spacing: .2em !important;
-  text-shadow:
-    0 0 3px  rgba(250,245,236,1),
-    0 0 10px rgba(250,245,236,.9);
-}
-
-.hero-stagger-4 .bg-gradient-to-r,
-.hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
-.hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
-.hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
-
-    /* ===== PROGRAM DANA: veća satnica ===== */
-#locations-section .space-y-6 .glass-gold > span.gold-text {
-  display: inline-block;
-  font-size: 30px !important;
-  line-height: 1.1;
-  font-weight: 700;
-  letter-spacing: .02em;
-  font-variant-numeric: lining-nums;
-  font-feature-settings: "lnum" 1;
-}
-    #locations-section .space-y-6 .glass-gold h3 { font-size: 12.5px !important; margin-top: 4px; }
-/* Program dana: nazivi crkve i restorana veći i malo podebljani */
-#locations-section .space-y-6 .glass-gold p {
-  font-size: 18.5px !important;
-  font-weight: 500;
-  line-height: 1.35;
-  color: #4E3F31 !important;
-  margin-top: 2px;
-}
-
-    /* Kartice lokacija: "PROSLAVA I GRAĐANSKO VENČANJE · 15:30" u jednom redu */
-#locations-section .rounded-\[1\.75rem\] > p:first-child {
-  white-space: nowrap;
-  font-size: min(2.6vw, 10px) !important;
-  letter-spacing: .14em !important;
-  padding-left: .14em; /* centrira tekst uprkos razmaku između slova */
-}
-
-/* Hero: vraćamo gornji tekst, imena manje pomerena ulevo */
-.hero-stagger-2 { padding-left: 0 !important; }
-.hero-names { transform: translateX(calc(-1 * min(2vw, 8px))) !important; }
-    .rsvp-section p {
-  text-wrap: balance;
-}
-/* ===== Slika više, slova preko plavog neba ===== */
-.hero-img-area {
-  margin-top: calc(-1 * min(19vw, 82px)) !important;
-
-  -webkit-mask-image:
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0,0,0,.5) 3%,
-      rgba(0,0,0,.85) 6%,
-      #000 9%,
-      #000 89%,
-      rgba(0,0,0,.9) 92%,
-      rgba(0,0,0,.6) 95%,
-      rgba(0,0,0,.25) 98%,
-      transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
-  -webkit-mask-composite: source-in !important;
-          mask-image:
-    linear-gradient(to bottom,
-      transparent 0%,
-      rgba(0,0,0,.5) 3%,
-      rgba(0,0,0,.85) 6%,
-      #000 9%,
-      #000 89%,
-      rgba(0,0,0,.9) 92%,
-      rgba(0,0,0,.6) 95%,
-      rgba(0,0,0,.25) 98%,
-      transparent 100%),
-    linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%) !important;
-          mask-composite: intersect !important;
-}
-
-/* Krem izmaglica tanja i blaža, da nebo ostane plavo */
-.hero-fade-top {
-  height: 8% !important;
-  background: linear-gradient(to bottom,
-    rgba(251,247,240,.7) 0%,
-    rgba(251,247,240,0) 100%) !important;
-}
-
-/* Imena čitljiva i preko plavog */
-.hero-name {
-  filter: drop-shadow(0 0 6px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(255,255,255,.6));
-}
-
-/* Niži ekrani: isto podizanje */
-@media (max-height: 760px) {
-  .hero-img-area { margin-top: calc(-1 * min(19vw, 78px)) !important; }
-}
   </style>
 </head>
 <body class="antialiased locked selection:bg-gold/25 selection:text-taupe">
