@@ -361,22 +361,34 @@
 /* Tekst ispod brojeva (DANA, SATI...) i sitni opisi */
 .text-taupeSoft { color: #5A4A3A !important; }
 
-      /* Datum u hero delu: bordo kao imena, odmah ispod njih, bez krstića */
-    .hero-stagger-4 { margin-top: 2px !important; }
-    .hero-stagger-4 svg { display: none; }
-    .hero-stagger-4 > div:last-child { margin-top: 0 !important; }
-    .hero-stagger-4 .font-serif {
-      color: #6E1A2A !important;
-      font-size: min(7vw, 28px) !important;
-      font-weight: 700;
-      letter-spacing: .2em !important;
-      text-shadow: 0 1px 5px rgba(255,255,255,.55);
-    }
-    .hero-stagger-4 .bg-gradient-to-r,
-    .hero-stagger-4 .bg-gradient-to-l { width: 34px !important; height: 1.5px; }
-    .hero-stagger-4 .bg-gradient-to-r { background-image: linear-gradient(to right, transparent, #6E1A2A) !important; }
-    .hero-stagger-4 .bg-gradient-to-l { background-image: linear-gradient(to left, transparent, #6E1A2A) !important; }
-        .hero-img-area { top: 17.5%; }
+    /* Datum: jači svetli oreol umesto jedne slabe senke */
+.hero-stagger-4 .font-serif {
+  color: #6E1A2A !important;
+  font-size: min(7vw, 28px) !important;
+  font-weight: 700;
+  letter-spacing: .2em !important;
+  text-shadow:
+    0 0 2px  rgba(255,250,240,.95),
+    0 0 8px  rgba(255,250,240,.9),
+    0 0 18px rgba(255,250,240,.75);
+}
+
+/* Crkva malo niže, da krstovi ne idu iza datuma */
+.hero-img-area { top: 21%; }
+
+/* Gornji deo slike (nebo + vrhovi kupola) blago izbledi u krem */
+.hero-img-area img {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 22%);
+}
+
+/* Isti oreol i za imena, da se odvoje od grana */
+.hero-stagger-2,
+.hero-stagger-3 {
+  text-shadow:
+    0 0 6px  rgba(255,250,240,.9),
+    0 0 16px rgba(255,250,240,.7);
+}
 
     /* ===== PROGRAM DANA: veća satnica ===== */
 #locations-section .space-y-6 .glass-gold > span.gold-text {
